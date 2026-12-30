@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.venv/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.sqlite
+models/*.joblib
+models/*.pkl

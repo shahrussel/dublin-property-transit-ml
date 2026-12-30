@@ -1,0 +1,2979 @@
+{
+  "holdout_period": "2025\u20132026",
+  "n_holdout_sales": 32973,
+  "raw_xgb_mae_eur": 188184.0,
+  "detrended_xgb_mae_eur": 186904.0,
+  "raw_xgb_r2_log": 0.2357,
+  "detrended_xgb_r2_log": 0.2615,
+  "raw_xgb_median_bias_eur": -26878.0,
+  "detrended_xgb_median_bias_eur": 9185.0,
+  "p50_abs_err_eur": 111218.0,
+  "p90_abs_err_eur": 397763.0,
+  "unexplained_log_variance_pct": 73.8,
+  "omitted_ppr_attributes": [
+    {
+      "attribute": "Internal Floor Area (sq.m.)",
+      "impact": "Primary driver of within-postcode dispersion (e.g. a 55 sq.m. 1-bed apartment vs a 180 sq.m. 4-bed period house in D04 share identical postcode/transit features)."
+    },
+    {
+      "attribute": "BER Energy Rating (A1\u2013G)",
+      "impact": "SEAI/CSO studies show A/B-rated Dublin homes command a material green premium over E\u2013G rated stock, unrecorded in PSRA PPR."
+    },
+    {
+      "attribute": "Property Condition & Turnkey Renovations",
+      "impact": "Derelict/probate sales vs architect-renovated turnkey homes create large negative/positive residuals within the same street."
+    },
+    {
+      "attribute": "Property Sub-Type & Bedroom Count",
+      "impact": "PPR distinguishes only New vs Second-Hand Dwelling; apartments, terraces, semi-detached, and detached homes are pooled together."
+    }
+  ],
+  "highest_dispersion_areas": [
+    {
+      "area_code": "D06",
+      "sales": 910,
+      "median_actual": 773000.0,
+      "median_pred": 781822.0,
+      "mae": 466599.0,
+      "median_residual": -3642.0
+    },
+    {
+      "area_code": "D04",
+      "sales": 1503,
+      "median_actual": 685000.0,
+      "median_pred": 757173.0,
+      "mae": 384743.0,
+      "median_residual": -90746.0
+    },
+    {
+      "area_code": "A94",
+      "sales": 1284,
+      "median_actual": 815388.0,
+      "median_pred": 791116.0,
+      "mae": 335215.0,
+      "median_residual": 38211.0
+    },
+    {
+      "area_code": "A96",
+      "sales": 1534,
+      "median_actual": 670000.0,
+      "median_pred": 779426.0,
+      "mae": 325444.0,
+      "median_residual": -53938.0
+    },
+    {
+      "area_code": "D14",
+      "sales": 1089,
+      "median_actual": 737000.0,
+      "median_pred": 735100.0,
+      "mae": 257716.0,
+      "median_residual": 10936.0
+    },
+    {
+      "area_code": "D18",
+      "sales": 2093,
+      "median_actual": 605000.0,
+      "median_pred": 624950.0,
+      "mae": 256928.0,
+      "median_residual": -44551.0
+    },
+    {
+      "area_code": "K36",
+      "sales": 1034,
+      "median_actual": 615000.0,
+      "median_pred": 669330.0,
+      "mae": 252851.0,
+      "median_residual": -48986.0
+    },
+    {
+      "area_code": "D6W",
+      "sales": 578,
+      "median_actual": 719000.0,
+      "median_pred": 722158.0,
+      "mae": 252226.0,
+      "median_residual": 8374.0
+    }
+  ],
+  "scatter_sample": [
+    {
+      "area": "A94",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 900000.0,
+      "predicted": 791116.0,
+      "residual": 108884.0
+    },
+    {
+      "area": "D01",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 290000.0,
+      "predicted": 263582.0,
+      "residual": 26418.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 420000.0,
+      "predicted": 362249.0,
+      "residual": 57751.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 425000.0,
+      "predicted": 499897.0,
+      "residual": -74897.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 637000.0,
+      "predicted": 392820.0,
+      "residual": 244180.0
+    },
+    {
+      "area": "D12",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 450000.0,
+      "predicted": 451185.0,
+      "residual": -1185.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 425000.0,
+      "predicted": 562388.0,
+      "residual": -137388.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1335000.0,
+      "predicted": 654389.0,
+      "residual": 680611.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440367.0,
+      "predicted": 683188.0,
+      "residual": -242821.0
+    },
+    {
+      "area": "D12",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 320000.0,
+      "predicted": 427170.0,
+      "residual": -107170.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 521412.0,
+      "predicted": 542576.0,
+      "residual": -21164.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 460000.0,
+      "predicted": 426705.0,
+      "residual": 33295.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1475000.0,
+      "predicted": 628769.0,
+      "residual": 846231.0
+    },
+    {
+      "area": "D01",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 345000.0,
+      "predicted": 329830.0,
+      "residual": 15170.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 462555.0,
+      "predicted": 475022.0,
+      "residual": -12467.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 458441.0,
+      "residual": 76559.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 488345.0,
+      "residual": -47816.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 405286.0,
+      "predicted": 681872.0,
+      "residual": -276586.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 360000.0,
+      "predicted": 813694.0,
+      "residual": -453694.0
+    },
+    {
+      "area": "D06",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1755000.0,
+      "predicted": 797988.0,
+      "residual": 957012.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 785000.0,
+      "predicted": 549501.0,
+      "residual": 235499.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 427313.0,
+      "predicted": 488345.0,
+      "residual": -61032.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 590000.0,
+      "predicted": 798480.0,
+      "residual": -208480.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 310000.0,
+      "predicted": 684646.0,
+      "residual": -374646.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 550000.0,
+      "predicted": 638065.0,
+      "residual": -88065.0
+    },
+    {
+      "area": "K32",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 318000.0,
+      "predicted": 321395.0,
+      "residual": -3395.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 820000.0,
+      "predicted": 430881.0,
+      "residual": 389119.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 786000.0,
+      "predicted": 431658.0,
+      "residual": 354342.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 383000.0,
+      "predicted": 339445.0,
+      "residual": 43555.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 450000.0,
+      "predicted": 426705.0,
+      "residual": 23295.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 762000.0,
+      "predicted": 588063.0,
+      "residual": 173937.0
+    },
+    {
+      "area": "D02",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 525000.0,
+      "predicted": 539112.0,
+      "residual": -14112.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 567500.0,
+      "predicted": 531042.0,
+      "residual": 36458.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1130000.0,
+      "predicted": 410563.0,
+      "residual": 719437.0
+    },
+    {
+      "area": "D05",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 220000.0,
+      "predicted": 536158.0,
+      "residual": -316158.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 292000.0,
+      "predicted": 378710.0,
+      "residual": -86710.0
+    },
+    {
+      "area": "K45",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 390000.0,
+      "predicted": 398320.0,
+      "residual": -8320.0
+    },
+    {
+      "area": "A94",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 810000.0,
+      "predicted": 796231.0,
+      "residual": 13769.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 510000.0,
+      "predicted": 410563.0,
+      "residual": 99437.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 805000.0,
+      "predicted": 424139.0,
+      "residual": 380861.0
+    },
+    {
+      "area": "D14",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1253155.0,
+      "predicted": 745319.0,
+      "residual": 507836.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 452000.0,
+      "predicted": 360555.0,
+      "residual": 91445.0
+    },
+    {
+      "area": "K32",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 352400.0,
+      "predicted": 345167.0,
+      "residual": 7233.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 488613.0,
+      "residual": -48084.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440528.0,
+      "predicted": 481599.0,
+      "residual": -41071.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 661709.0,
+      "residual": -126709.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 779736.0,
+      "predicted": 662442.0,
+      "residual": 117294.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 545000.0,
+      "predicted": 642365.0,
+      "residual": -97365.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 414000.0,
+      "predicted": 504028.0,
+      "residual": -90028.0
+    },
+    {
+      "area": "D22",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 304000.0,
+      "predicted": 365756.0,
+      "residual": -61756.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 650000.0,
+      "predicted": 551211.0,
+      "residual": 98789.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 466000.0,
+      "predicted": 811840.0,
+      "residual": -345840.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 474970.0,
+      "residual": -104970.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 480176.0,
+      "predicted": 461218.0,
+      "residual": 18959.0
+    },
+    {
+      "area": "D22",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 436123.0,
+      "predicted": 428733.0,
+      "residual": 7391.0
+    },
+    {
+      "area": "K56",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 285000.0,
+      "predicted": 424864.0,
+      "residual": -139864.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 416000.0,
+      "predicted": 776165.0,
+      "residual": -360165.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 555000.0,
+      "predicted": 612084.0,
+      "residual": -57084.0
+    },
+    {
+      "area": "D10",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 275000.0,
+      "predicted": 334856.0,
+      "residual": -59856.0
+    },
+    {
+      "area": "D14",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 1123348.0,
+      "predicted": 735046.0,
+      "residual": 388302.0
+    },
+    {
+      "area": "D04",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 480000.0,
+      "predicted": 711829.0,
+      "residual": -231829.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 660000.0,
+      "predicted": 412393.0,
+      "residual": 247607.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 335000.0,
+      "predicted": 412540.0,
+      "residual": -77540.0
+    },
+    {
+      "area": "D11",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 310000.0,
+      "predicted": 381585.0,
+      "residual": -71585.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 401000.0,
+      "predicted": 433461.0,
+      "residual": -32461.0
+    },
+    {
+      "area": "D03",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1055000.0,
+      "predicted": 567776.0,
+      "residual": 487224.0
+    },
+    {
+      "area": "D10",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 303000.0,
+      "predicted": 309096.0,
+      "residual": -6096.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 575000.0,
+      "predicted": 821896.0,
+      "residual": -246896.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 531000.0,
+      "predicted": 395021.0,
+      "residual": 135979.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 300000.0,
+      "predicted": 524564.0,
+      "residual": -224564.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 486500.0,
+      "predicted": 434854.0,
+      "residual": 51646.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 320000.0,
+      "predicted": 382076.0,
+      "residual": -62076.0
+    },
+    {
+      "area": "D11",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 355234.0,
+      "predicted": 368197.0,
+      "residual": -12963.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 675000.0,
+      "predicted": 371912.0,
+      "residual": 303088.0
+    },
+    {
+      "area": "D02",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 605000.0,
+      "predicted": 540848.0,
+      "residual": 64152.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 495000.0,
+      "predicted": 504169.0,
+      "residual": -9169.0
+    },
+    {
+      "area": "D06",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 2870000.0,
+      "predicted": 773167.0,
+      "residual": 2096833.0
+    },
+    {
+      "area": "D01",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 255000.0,
+      "predicted": 412503.0,
+      "residual": -157503.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1330000.0,
+      "predicted": 425179.0,
+      "residual": 904821.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 585000.0,
+      "predicted": 688937.0,
+      "residual": -103937.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 405285.0,
+      "predicted": 416318.0,
+      "residual": -11033.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 705000.0,
+      "predicted": 633460.0,
+      "residual": 71540.0
+    },
+    {
+      "area": "D06",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 840000.0,
+      "predicted": 787466.0,
+      "residual": 52534.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 466960.0,
+      "predicted": 488345.0,
+      "residual": -21385.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 837004.0,
+      "predicted": 732815.0,
+      "residual": 104189.0
+    },
+    {
+      "area": "D03",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 383000.0,
+      "predicted": 551084.0,
+      "residual": -168084.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 400000.0,
+      "predicted": 554119.0,
+      "residual": -154119.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 651000.0,
+      "predicted": 518448.0,
+      "residual": 132552.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 316000.0,
+      "predicted": 430032.0,
+      "residual": -114032.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 840000.0,
+      "predicted": 695905.0,
+      "residual": 144095.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 220000.0,
+      "predicted": 430881.0,
+      "residual": -210881.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1485000.0,
+      "predicted": 759457.0,
+      "residual": 725543.0
+    },
+    {
+      "area": "D12",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 375000.0,
+      "predicted": 492273.0,
+      "residual": -117273.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1285000.0,
+      "predicted": 574094.0,
+      "residual": 710906.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 410000.0,
+      "predicted": 340452.0,
+      "residual": 69548.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 660792.0,
+      "predicted": 692677.0,
+      "residual": -31885.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 685000.0,
+      "predicted": 784936.0,
+      "residual": -99936.0
+    },
+    {
+      "area": "D12",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 525000.0,
+      "predicted": 447547.0,
+      "residual": 77453.0
+    },
+    {
+      "area": "D04",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 970000.0,
+      "predicted": 719575.0,
+      "residual": 250425.0
+    },
+    {
+      "area": "D02",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 365000.0,
+      "predicted": 551826.0,
+      "residual": -186826.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 605000.0,
+      "predicted": 543834.0,
+      "residual": 61166.0
+    },
+    {
+      "area": "D10",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 345000.0,
+      "predicted": 317420.0,
+      "residual": 27580.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 540000.0,
+      "predicted": 596280.0,
+      "residual": -56280.0
+    },
+    {
+      "area": "D6W",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1260000.0,
+      "predicted": 771626.0,
+      "residual": 488374.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 468000.0,
+      "predicted": 427500.0,
+      "residual": 40500.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 726872.0,
+      "predicted": 678807.0,
+      "residual": 48065.0
+    },
+    {
+      "area": "D22",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 290000.0,
+      "predicted": 360045.0,
+      "residual": -70045.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 305000.0,
+      "predicted": 383503.0,
+      "residual": -78503.0
+    },
+    {
+      "area": "D10",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 291000.0,
+      "predicted": 322260.0,
+      "residual": -31260.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 273128.0,
+      "predicted": 458825.0,
+      "residual": -185697.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 410000.0,
+      "predicted": 354081.0,
+      "residual": 55919.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 537444.0,
+      "predicted": 689889.0,
+      "residual": -152445.0
+    },
+    {
+      "area": "D06",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 916000.0,
+      "predicted": 797988.0,
+      "residual": 118012.0
+    },
+    {
+      "area": "D06",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 811372.0,
+      "residual": -441372.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 519823.0,
+      "predicted": 536845.0,
+      "residual": -17022.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 502203.0,
+      "predicted": 498633.0,
+      "residual": 3570.0
+    },
+    {
+      "area": "D06",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 568000.0,
+      "predicted": 765695.0,
+      "residual": -197695.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 880000.0,
+      "predicted": 430360.0,
+      "residual": 449640.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 625000.0,
+      "predicted": 481407.0,
+      "residual": 143593.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 670000.0,
+      "predicted": 494570.0,
+      "residual": 175430.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 815000.0,
+      "predicted": 464279.0,
+      "residual": 350721.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1295000.0,
+      "predicted": 427500.0,
+      "residual": 867500.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 412844.0,
+      "predicted": 477484.0,
+      "residual": -64640.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 680000.0,
+      "predicted": 695905.0,
+      "residual": -15905.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 432854.0,
+      "predicted": 542576.0,
+      "residual": -109722.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 860000.0,
+      "predicted": 753243.0,
+      "residual": 106757.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 493000.0,
+      "predicted": 441340.0,
+      "residual": 51660.0
+    },
+    {
+      "area": "K34",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 640000.0,
+      "predicted": 527756.0,
+      "residual": 112244.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 330000.0,
+      "predicted": 363856.0,
+      "residual": -33856.0
+    },
+    {
+      "area": "D01",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 427500.0,
+      "predicted": 412503.0,
+      "residual": 14997.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 360000.0,
+      "predicted": 410563.0,
+      "residual": -50563.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 330653.0,
+      "predicted": 439803.0,
+      "residual": -109150.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 845000.0,
+      "predicted": 608158.0,
+      "residual": 236842.0
+    },
+    {
+      "area": "D6W",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 675000.0,
+      "predicted": 683934.0,
+      "residual": -8934.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 465000.0,
+      "predicted": 418288.0,
+      "residual": 46712.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 515000.0,
+      "predicted": 468277.0,
+      "residual": 46723.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 475771.0,
+      "predicted": 486634.0,
+      "residual": -10863.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 555000.0,
+      "predicted": 537189.0,
+      "residual": 17811.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 410000.0,
+      "predicted": 396762.0,
+      "residual": 13238.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 431718.0,
+      "predicted": 445950.0,
+      "residual": -14232.0
+    },
+    {
+      "area": "K32",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 418502.0,
+      "predicted": 386501.0,
+      "residual": 32001.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 475022.0,
+      "residual": -34493.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 297000.0,
+      "predicted": 525516.0,
+      "residual": -228516.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 310000.0,
+      "predicted": 808983.0,
+      "residual": -498983.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 320000.0,
+      "predicted": 605519.0,
+      "residual": -285519.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 700000.0,
+      "predicted": 688937.0,
+      "residual": 11063.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 786020.0,
+      "residual": -416020.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 295000.0,
+      "predicted": 355793.0,
+      "residual": -60793.0
+    },
+    {
+      "area": "D04",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 420000.0,
+      "predicted": 736131.0,
+      "residual": -316131.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 356000.0,
+      "predicted": 661709.0,
+      "residual": -305709.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 930000.0,
+      "predicted": 623273.0,
+      "residual": 306727.0
+    },
+    {
+      "area": "A94",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 765000.0,
+      "predicted": 791116.0,
+      "residual": -26116.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 471500.0,
+      "predicted": 480525.0,
+      "residual": -9025.0
+    },
+    {
+      "area": "D6W",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 345000.0,
+      "predicted": 771626.0,
+      "residual": -426626.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 510000.0,
+      "predicted": 813694.0,
+      "residual": -303694.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1650000.0,
+      "predicted": 770477.0,
+      "residual": 879523.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 225000.0,
+      "predicted": 442966.0,
+      "residual": -217966.0
+    },
+    {
+      "area": "D12",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 675000.0,
+      "predicted": 439919.0,
+      "residual": 235081.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 850000.0,
+      "predicted": 609664.0,
+      "residual": 240336.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 475000.0,
+      "predicted": 494742.0,
+      "residual": -19742.0
+    },
+    {
+      "area": "D02",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 990000.0,
+      "predicted": 540848.0,
+      "residual": 449152.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 465000.0,
+      "predicted": 818867.0,
+      "residual": -353867.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 260000.0,
+      "predicted": 354081.0,
+      "residual": -94081.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 1013216.0,
+      "predicted": 678807.0,
+      "residual": 334409.0
+    },
+    {
+      "area": "D10",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 386000.0,
+      "predicted": 317420.0,
+      "residual": 68580.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 771000.0,
+      "predicted": 583559.0,
+      "residual": 187441.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 490000.0,
+      "predicted": 474970.0,
+      "residual": 15030.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 647000.0,
+      "predicted": 508952.0,
+      "residual": 138048.0
+    },
+    {
+      "area": "D06",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 940000.0,
+      "predicted": 765695.0,
+      "residual": 174305.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 360000.0,
+      "predicted": 420939.0,
+      "residual": -60939.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 823788.0,
+      "predicted": 677861.0,
+      "residual": 145927.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 418502.0,
+      "predicted": 450842.0,
+      "residual": -32340.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 336500.0,
+      "predicted": 654389.0,
+      "residual": -317889.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 440528.0,
+      "predicted": 456147.0,
+      "residual": -15619.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 335000.0,
+      "predicted": 412540.0,
+      "residual": -77540.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 375000.0,
+      "predicted": 438944.0,
+      "residual": -63944.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 665198.0,
+      "predicted": 663890.0,
+      "residual": 1308.0
+    },
+    {
+      "area": "D06",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 345000.0,
+      "predicted": 768680.0,
+      "residual": -423680.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 550000.0,
+      "predicted": 623047.0,
+      "residual": -73047.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 572687.0,
+      "predicted": 536845.0,
+      "residual": 35842.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 683486.0,
+      "predicted": 805128.0,
+      "residual": -121642.0
+    },
+    {
+      "area": "A94",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 500000.0,
+      "predicted": 796231.0,
+      "residual": -296231.0
+    },
+    {
+      "area": "K56",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 427300.0,
+      "predicted": 405170.0,
+      "residual": 22130.0
+    },
+    {
+      "area": "D06",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 540000.0,
+      "predicted": 834790.0,
+      "residual": -294790.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 387665.0,
+      "predicted": 456147.0,
+      "residual": -68481.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 736746.0,
+      "residual": -201746.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 920000.0,
+      "predicted": 817283.0,
+      "residual": 102717.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 476000.0,
+      "predicted": 503514.0,
+      "residual": -27514.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 296053.0,
+      "predicted": 650438.0,
+      "residual": -354385.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 753000.0,
+      "predicted": 489746.0,
+      "residual": 263254.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 630000.0,
+      "predicted": 705562.0,
+      "residual": -75562.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 300000.0,
+      "predicted": 499448.0,
+      "residual": -199448.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 485000.0,
+      "predicted": 633460.0,
+      "residual": -148460.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 304000.0,
+      "predicted": 382076.0,
+      "residual": -78076.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 615000.0,
+      "predicted": 577515.0,
+      "residual": 37485.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 440000.0,
+      "predicted": 433461.0,
+      "residual": 6539.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 480000.0,
+      "predicted": 530517.0,
+      "residual": -50517.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 460000.0,
+      "predicted": 601046.0,
+      "residual": -141046.0
+    },
+    {
+      "area": "D04",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 335000.0,
+      "predicted": 736131.0,
+      "residual": -401131.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 530000.0,
+      "predicted": 469842.0,
+      "residual": 60158.0
+    },
+    {
+      "area": "D04",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 592000.0,
+      "predicted": 751461.0,
+      "residual": -159461.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 753877.0,
+      "predicted": 699845.0,
+      "residual": 54032.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 237000.0,
+      "predicted": 442966.0,
+      "residual": -205966.0
+    },
+    {
+      "area": "K45",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 414097.0,
+      "predicted": 399697.0,
+      "residual": 14400.0
+    },
+    {
+      "area": "D03",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 435000.0,
+      "predicted": 536114.0,
+      "residual": -101114.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 470000.0,
+      "predicted": 395021.0,
+      "residual": 74979.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 337468.0,
+      "residual": 32532.0
+    },
+    {
+      "area": "D01",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 200000.0,
+      "predicted": 382394.0,
+      "residual": -182394.0
+    },
+    {
+      "area": "D12",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 380000.0,
+      "predicted": 481262.0,
+      "residual": -101262.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1425000.0,
+      "predicted": 744547.0,
+      "residual": 680453.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1150000.0,
+      "predicted": 667286.0,
+      "residual": 482714.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 682000.0,
+      "predicted": 630559.0,
+      "residual": 51441.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 550000.0,
+      "predicted": 362249.0,
+      "residual": 187751.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 691000.0,
+      "predicted": 715787.0,
+      "residual": -24787.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 725000.0,
+      "predicted": 449316.0,
+      "residual": 275684.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 850000.0,
+      "predicted": 399380.0,
+      "residual": 450620.0
+    },
+    {
+      "area": "D01",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 498000.0,
+      "predicted": 373452.0,
+      "residual": 124548.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 603524.0,
+      "predicted": 713724.0,
+      "residual": -110200.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440528.0,
+      "predicted": 722164.0,
+      "residual": -281636.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 710000.0,
+      "predicted": 776165.0,
+      "residual": -66165.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 462000.0,
+      "predicted": 753243.0,
+      "residual": -291243.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 530000.0,
+      "predicted": 499495.0,
+      "residual": 30505.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 558000.0,
+      "predicted": 472818.0,
+      "residual": 85182.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 935000.0,
+      "predicted": 438944.0,
+      "residual": 496056.0
+    },
+    {
+      "area": "D14",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 490000.0,
+      "predicted": 736746.0,
+      "residual": -246746.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 488345.0,
+      "residual": -47816.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1150000.0,
+      "predicted": 826590.0,
+      "residual": 323410.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 634361.0,
+      "predicted": 475852.0,
+      "residual": 158510.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 615000.0,
+      "predicted": 488863.0,
+      "residual": 126137.0
+    },
+    {
+      "area": "D05",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 565000.0,
+      "predicted": 522557.0,
+      "residual": 42443.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 461135.0,
+      "residual": 73865.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 725000.0,
+      "predicted": 421849.0,
+      "residual": 303151.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 486260.0,
+      "residual": -45731.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 356000.0,
+      "predicted": 426705.0,
+      "residual": -70705.0
+    },
+    {
+      "area": "D02",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 412000.0,
+      "predicted": 563891.0,
+      "residual": -151891.0
+    },
+    {
+      "area": "D6W",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 300000.0,
+      "predicted": 782428.0,
+      "residual": -482428.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 416000.0,
+      "predicted": 421849.0,
+      "residual": -5849.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 300000.0,
+      "predicted": 398984.0,
+      "residual": -98984.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 735000.0,
+      "predicted": 549515.0,
+      "residual": 185485.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 430000.0,
+      "predicted": 555061.0,
+      "residual": -125061.0
+    },
+    {
+      "area": "D11",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 450000.0,
+      "predicted": 373163.0,
+      "residual": 76837.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 770000.0,
+      "predicted": 503054.0,
+      "residual": 266946.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 210000.0,
+      "predicted": 383503.0,
+      "residual": -173503.0
+    },
+    {
+      "area": "D09",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 505000.0,
+      "predicted": 463678.0,
+      "residual": 41322.0
+    },
+    {
+      "area": "D13",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 280555.0,
+      "predicted": 564096.0,
+      "residual": -283541.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 260000.0,
+      "predicted": 355793.0,
+      "residual": -95793.0
+    },
+    {
+      "area": "K45",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 353000.0,
+      "predicted": 427193.0,
+      "residual": -74193.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 520000.0,
+      "predicted": 401170.0,
+      "residual": 118830.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 466000.0,
+      "predicted": 504169.0,
+      "residual": -38169.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 385000.0,
+      "predicted": 443800.0,
+      "residual": -58800.0
+    },
+    {
+      "area": "D05",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 488000.0,
+      "predicted": 530517.0,
+      "residual": -42517.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 360000.0,
+      "predicted": 442642.0,
+      "residual": -82642.0
+    },
+    {
+      "area": "K32",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 355000.0,
+      "predicted": 314779.0,
+      "residual": 40221.0
+    },
+    {
+      "area": "D02",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 700000.0,
+      "predicted": 528201.0,
+      "residual": 171799.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 480000.0,
+      "predicted": 481982.0,
+      "residual": -1982.0
+    },
+    {
+      "area": "D01",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 235000.0,
+      "predicted": 342293.0,
+      "residual": -107293.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 750000.0,
+      "predicted": 639917.0,
+      "residual": 110083.0
+    },
+    {
+      "area": "D22",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 330000.0,
+      "predicted": 356018.0,
+      "residual": -26018.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 540000.0,
+      "predicted": 499448.0,
+      "residual": 40552.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 273127.0,
+      "predicted": 470909.0,
+      "residual": -197782.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 409692.0,
+      "predicted": 463271.0,
+      "residual": -53580.0
+    },
+    {
+      "area": "D01",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 230000.0,
+      "predicted": 306580.0,
+      "residual": -76580.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 470000.0,
+      "predicted": 419872.0,
+      "residual": 50128.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 361233.0,
+      "predicted": 498170.0,
+      "residual": -136937.0
+    },
+    {
+      "area": "D06",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1910000.0,
+      "predicted": 807823.0,
+      "residual": 1102177.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 628734.0,
+      "residual": -93734.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 422907.0,
+      "predicted": 674292.0,
+      "residual": -251385.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 720000.0,
+      "predicted": 468277.0,
+      "residual": 251723.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 355000.0,
+      "predicted": 396762.0,
+      "residual": -41762.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 481000.0,
+      "predicted": 605519.0,
+      "residual": -124519.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 350000.0,
+      "predicted": 398984.0,
+      "residual": -48984.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 2160000.0,
+      "predicted": 442642.0,
+      "residual": 1717358.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 590000.0,
+      "predicted": 744862.0,
+      "residual": -154862.0
+    },
+    {
+      "area": "D12",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 392000.0,
+      "predicted": 447547.0,
+      "residual": -55547.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 365000.0,
+      "predicted": 441340.0,
+      "residual": -76340.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 440529.0,
+      "predicted": 487147.0,
+      "residual": -46619.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 371000.0,
+      "predicted": 416119.0,
+      "residual": -45119.0
+    },
+    {
+      "area": "D12",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 491000.0,
+      "predicted": 462442.0,
+      "residual": 28558.0
+    },
+    {
+      "area": "K32",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 253000.0,
+      "predicted": 328933.0,
+      "residual": -75933.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 760000.0,
+      "predicted": 622104.0,
+      "residual": 137896.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 655000.0,
+      "predicted": 422499.0,
+      "residual": 232501.0
+    },
+    {
+      "area": "D14",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 690000.0,
+      "predicted": 726064.0,
+      "residual": -36064.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 475000.0,
+      "predicted": 853562.0,
+      "residual": -378562.0
+    },
+    {
+      "area": "D22",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 343000.0,
+      "predicted": 350354.0,
+      "residual": -7354.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 321000.0,
+      "predicted": 664869.0,
+      "residual": -343869.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 671000.0,
+      "predicted": 422755.0,
+      "residual": 248245.0
+    },
+    {
+      "area": "D16",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1030000.0,
+      "predicted": 648555.0,
+      "residual": 381445.0
+    },
+    {
+      "area": "D14",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1075000.0,
+      "predicted": 772722.0,
+      "residual": 302278.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 578000.0,
+      "predicted": 667286.0,
+      "residual": -89286.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 600000.0,
+      "predicted": 378387.0,
+      "residual": 221613.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 430000.0,
+      "predicted": 643940.0,
+      "residual": -213940.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1065000.0,
+      "predicted": 650438.0,
+      "residual": 414562.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1550000.0,
+      "predicted": 786020.0,
+      "residual": 763980.0
+    },
+    {
+      "area": "D6W",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 592500.0,
+      "predicted": 782428.0,
+      "residual": -189928.0
+    },
+    {
+      "area": "D12",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 525000.0,
+      "predicted": 462412.0,
+      "residual": 62588.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 795000.0,
+      "predicted": 510036.0,
+      "residual": 284964.0
+    },
+    {
+      "area": "K45",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 436123.0,
+      "predicted": 425881.0,
+      "residual": 10242.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 336000.0,
+      "predicted": 378387.0,
+      "residual": -42387.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 2250000.0,
+      "predicted": 761373.0,
+      "residual": 1488627.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1225000.0,
+      "predicted": 784497.0,
+      "residual": 440503.0
+    },
+    {
+      "area": "K45",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 436123.0,
+      "predicted": 452719.0,
+      "residual": -16595.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 320000.0,
+      "predicted": 349501.0,
+      "residual": -29501.0
+    },
+    {
+      "area": "A94",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 460000.0,
+      "predicted": 723659.0,
+      "residual": -263659.0
+    },
+    {
+      "area": "K34",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 760000.0,
+      "predicted": 527756.0,
+      "residual": 232244.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 591000.0,
+      "predicted": 440896.0,
+      "residual": 150104.0
+    },
+    {
+      "area": "K36",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 630000.0,
+      "predicted": 639917.0,
+      "residual": -9917.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 395000.0,
+      "predicted": 440394.0,
+      "residual": -45394.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 487000.0,
+      "predicted": 373947.0,
+      "residual": 113053.0
+    },
+    {
+      "area": "K45",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 436123.0,
+      "predicted": 428250.0,
+      "residual": 7873.0
+    },
+    {
+      "area": "K45",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 445000.0,
+      "predicted": 429969.0,
+      "residual": 15031.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 495000.0,
+      "predicted": 444291.0,
+      "residual": 50709.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 535000.0,
+      "predicted": 643940.0,
+      "residual": -108940.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 531000.0,
+      "predicted": 744547.0,
+      "residual": -213547.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 440528.0,
+      "predicted": 450415.0,
+      "residual": -9887.0
+    },
+    {
+      "area": "D13",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 540000.0,
+      "predicted": 565197.0,
+      "residual": -25197.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 645000.0,
+      "predicted": 630559.0,
+      "residual": 14441.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 520000.0,
+      "predicted": 387693.0,
+      "residual": 132307.0
+    },
+    {
+      "area": "K36",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 570000.0,
+      "predicted": 692919.0,
+      "residual": -122919.0
+    },
+    {
+      "area": "D07",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 521000.0,
+      "predicted": 468277.0,
+      "residual": 52723.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 290000.0,
+      "predicted": 411946.0,
+      "residual": -121946.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1358679.0,
+      "predicted": 448117.0,
+      "residual": 910562.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 385239.0,
+      "predicted": 628769.0,
+      "residual": -243530.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1280000.0,
+      "predicted": 762819.0,
+      "residual": 517181.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 500000.0,
+      "predicted": 453749.0,
+      "residual": 46251.0
+    },
+    {
+      "area": "K67",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 220000.0,
+      "predicted": 412540.0,
+      "residual": -192540.0
+    },
+    {
+      "area": "D6W",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 753906.0,
+      "residual": -383906.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 1,
+      "actual": 352422.0,
+      "predicted": 467964.0,
+      "residual": -115542.0
+    },
+    {
+      "area": "D18",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 386000.0,
+      "predicted": 599757.0,
+      "residual": -213757.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 450000.0,
+      "predicted": 784497.0,
+      "residual": -334497.0
+    },
+    {
+      "area": "A94",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 660793.0,
+      "predicted": 738440.0,
+      "residual": -77647.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 438767.0,
+      "predicted": 717573.0,
+      "residual": -278807.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 305000.0,
+      "predicted": 382076.0,
+      "residual": -77076.0
+    },
+    {
+      "area": "K78",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 394000.0,
+      "predicted": 469648.0,
+      "residual": -75648.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 900000.0,
+      "predicted": 557363.0,
+      "residual": 342637.0
+    },
+    {
+      "area": "A96",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 150000.0,
+      "predicted": 750919.0,
+      "residual": -600919.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 370000.0,
+      "predicted": 421833.0,
+      "residual": -51833.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 440000.0,
+      "predicted": 470645.0,
+      "residual": -30645.0
+    },
+    {
+      "area": "D11",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 500000.0,
+      "predicted": 348565.0,
+      "residual": 151435.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 620000.0,
+      "predicted": 444291.0,
+      "residual": 175709.0
+    },
+    {
+      "area": "D24",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 310000.0,
+      "predicted": 387693.0,
+      "residual": -77693.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 455000.0,
+      "predicted": 654389.0,
+      "residual": -199389.0
+    },
+    {
+      "area": "D09",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 118000.0,
+      "predicted": 485092.0,
+      "residual": -367092.0
+    },
+    {
+      "area": "K78",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 425000.0,
+      "predicted": 461135.0,
+      "residual": -36135.0
+    },
+    {
+      "area": "D18",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 278333.0,
+      "predicted": 624950.0,
+      "residual": -346617.0
+    },
+    {
+      "area": "D08",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 1200000.0,
+      "predicted": 422755.0,
+      "residual": 777245.0
+    },
+    {
+      "area": "K32",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 427313.0,
+      "predicted": 379648.0,
+      "residual": 47665.0
+    },
+    {
+      "area": "D08",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 520000.0,
+      "predicted": 438944.0,
+      "residual": 81056.0
+    },
+    {
+      "area": "D03",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 385000.0,
+      "predicted": 537189.0,
+      "residual": -152189.0
+    },
+    {
+      "area": "K32",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 427313.0,
+      "predicted": 386435.0,
+      "residual": 40877.0
+    },
+    {
+      "area": "D07",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 600000.0,
+      "predicted": 487503.0,
+      "residual": 112497.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 180000.0,
+      "predicted": 411946.0,
+      "residual": -231946.0
+    },
+    {
+      "area": "K67",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 700441.0,
+      "predicted": 484298.0,
+      "residual": 216143.0
+    },
+    {
+      "area": "D04",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 1700000.0,
+      "predicted": 728912.0,
+      "residual": 971088.0
+    },
+    {
+      "area": "D16",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 678000.0,
+      "predicted": 645919.0,
+      "residual": 32081.0
+    },
+    {
+      "area": "D15",
+      "year": 2026,
+      "is_new": 1,
+      "actual": 427313.0,
+      "predicted": 504449.0,
+      "residual": -77136.0
+    },
+    {
+      "area": "D12",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 339000.0,
+      "predicted": 447547.0,
+      "residual": -108547.0
+    },
+    {
+      "area": "D24",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 411500.0,
+      "predicted": 380046.0,
+      "residual": 31454.0
+    },
+    {
+      "area": "A96",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 335000.0,
+      "predicted": 770477.0,
+      "residual": -435477.0
+    },
+    {
+      "area": "D11",
+      "year": 2026,
+      "is_new": 0,
+      "actual": 387000.0,
+      "predicted": 378377.0,
+      "residual": 8623.0
+    },
+    {
+      "area": "D15",
+      "year": 2025,
+      "is_new": 0,
+      "actual": 290000.0,
+      "predicted": 411946.0,
+      "residual": -121946.0
+    }
+  ]
+}
