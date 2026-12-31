@@ -1,159 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dublin Property Value &amp; Transit Premium Engine</title>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dublin Property Value &amp; Transit Premium — ML Diagnostic Studio</title>
 <style>
   :root {
-    --bg:#f5f5f7; --surface:#ffffff; --muted-bg:#f8fafc; --text:#1d1d1f; --muted:#6e6e73;
-    --border:rgba(15,23,42,0.08); --navy:#1d3557; --teal:#0f766e; --blue:#0071e3; --amber:#d97706; --coral:#d93025;
-    --shadow:0 1px 2px rgba(15,23,42,0.04),0 8px 24px rgba(15,23,42,0.04);
+    --bg: #0b0f19;
+    --surface: #111827;
+    --surface-2: #0f172a;
+    --surface-3: #161f33;
+    --text: #e2e8f0;
+    --text-strong: #f8fafc;
+    --muted: #94a3b8;
+    --dim: #64748b;
+    --border: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.24);
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(34, 211, 238, 0.12);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.12);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.12);
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:26px 20px 42px;line-height:1.45;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1220px;margin:0 auto}
-  .top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:22px}
-  .eyebrow{font-size:0.74rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--teal);margin-bottom:4px}
-  h1{font-size:1.75rem;font-weight:700;letter-spacing:-0.025em;color:var(--text)}
-  .sub{font-size:0.9rem;color:var(--muted);margin-top:3px}
-  .pill{background:var(--surface);border:1px solid var(--border);padding:7px 14px;border-radius:999px;font-size:0.78rem;font-weight:600}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:18px}
-  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
-  .lbl{font-size:0.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em}
-  .val{font-size:1.42rem;font-weight:700;margin-top:5px;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
-  .kpi.teal .val{color:var(--teal)} .kpi.amber .val{color:var(--amber)} .kpi.blue .val{color:var(--blue)}
-  .hint{font-size:0.76rem;color:var(--muted);margin-top:3px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-  @media(max-width:880px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
-  .full{grid-column:1 / -1}
-  h2{font-size:1.02rem;font-weight:650;color:var(--text);margin-bottom:4px}
-  .cnote{font-size:0.8rem;color:var(--muted);margin-bottom:12px}
-  input{padding:7px 12px;border:1px solid rgba(15,23,42,0.16);border-radius:10px;font-size:0.84rem;margin-bottom:10px;width:280px;background:var(--muted-bg)}
-  table{width:100%;border-collapse:collapse;font-size:0.82rem}
-  th,td{padding:8px 8px;border-bottom:1px solid var(--border);text-align:left}
-  th{color:var(--muted);font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em}
-  tr:last-child td{border-bottom:none}
-  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-  .bar{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:0.81rem}
-  .bl{width:170px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
-  .bt{flex:1;background:#eef1f5;height:11px;border-radius:999px;overflow:hidden}
-  .bf{height:100%;background:var(--teal);border-radius:999px}
-  .bv{width:54px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-  .diag-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
-  @media(max-width:880px){.diag-grid{grid-template-columns:1fr}}
-  .omit-item{background:var(--muted-bg);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:8px}
-  .omit-item strong{display:block;font-size:0.84rem;color:var(--navy);margin-bottom:2px}
-  .omit-item span{font-size:0.79rem;color:var(--muted)}
-  .fe-box{background:#f0fdfa;border:1px solid #99f6e4;border-radius:14px;padding:14px 16px;margin-top:12px;font-size:0.83rem}
-  .foot{text-align:center;font-size:0.77rem;color:var(--muted);margin-top:16px}
-</style></head>
-<body><div class="wrap">
-  <div class="top">
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background:
+      radial-gradient(900px 420px at 12% -6%, rgba(34, 211, 238, 0.08), transparent 60%),
+      radial-gradient(760px 380px at 90% 0%, rgba(167, 139, 250, 0.08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    padding: 24px 20px 48px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  /* Header */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 6px;
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+  }
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-strong);
+  }
+  .sub {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 4px;
+    max-width: 780px;
+  }
+  .status-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--text);
+  }
+  .pill.cyan { border-color: rgba(34, 211, 238, 0.35); color: var(--cyan); background: var(--cyan-soft); }
+
+  /* KPI Strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .kpi.cyan { border-top-color: var(--cyan); }
+  .kpi.violet { border-top-color: var(--violet); }
+  .kpi.emerald { border-top-color: var(--emerald); }
+  .kpi.amber { border-top-color: var(--amber); }
+  .kpi .lbl {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .kpi .val {
+    font-family: var(--mono);
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    margin-top: 6px;
+    letter-spacing: -0.02em;
+  }
+  .kpi.cyan .val { color: var(--cyan); }
+  .kpi.violet .val { color: var(--violet); }
+  .kpi.emerald .val { color: var(--emerald); }
+  .kpi.amber .val { color: var(--amber); }
+  .kpi .hint {
+    font-size: 0.74rem;
+    color: var(--dim);
+    margin-top: 4px;
+  }
+
+  /* Grid & Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .full { grid-column: 1 / -1; }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--text-strong);
+    letter-spacing: -0.01em;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.67rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    background: var(--surface-2);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag.cyan { color: var(--cyan); border-color: rgba(34,211,238,0.3); background: var(--cyan-soft); }
+  .tag.violet { color: var(--violet); border-color: rgba(167,139,250,0.3); background: var(--violet-soft); }
+  .tag.emerald { color: var(--emerald); border-color: rgba(52,211,153,0.3); background: var(--emerald-soft); }
+  .cnote {
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  /* SVG Containers */
+  .svg-wrap {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  svg { display: block; width: 100%; height: auto; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 0.71rem;
+    color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .swatch.round { border-radius: 50%; }
+
+  /* Callout */
+  .fe-box {
+    background: rgba(52, 211, 153, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-left: 3px solid var(--emerald);
+    border-radius: 8px;
+    padding: 11px 14px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: var(--text);
+  }
+  .fe-box strong { color: var(--emerald); }
+
+  /* Filter Chips */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { color: var(--text-strong); border-color: var(--cyan); }
+  .chip.active {
+    background: var(--cyan-soft);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .decay-stats {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .decay-stats strong { color: var(--text-strong); }
+
+  /* Diagnostics split */
+  .diag-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 960px) { .diag-grid { grid-template-columns: 1fr; } }
+  .omit-item {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--violet);
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+  }
+  .omit-item strong {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-strong);
+    margin-bottom: 2px;
+  }
+  .omit-item span { font-size: 0.76rem; color: var(--muted); }
+
+  /* Tables & Controls */
+  .controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  input {
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-family: var(--sans);
+    width: 300px;
+    max-width: 100%;
+    background: var(--surface-2);
+    color: var(--text-strong);
+    outline: none;
+  }
+  input:focus { border-color: var(--cyan); }
+  .table-scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--surface-2);
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(148, 163, 184, 0.04); }
+  td.num, th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .badge-yield {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+  }
+
+  .foot {
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--dim);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
     <div>
-      <div class="eyebrow">PSRA PPR &middot; TFI GTFS &middot; CSO HPM09 &amp; RIA02</div>
+      <div class="eyebrow"><span class="dot"></span>PSRA PPR &middot; TFI GTFS &middot; CSO HPM09 &amp; RIA02 &middot; ML DIAGNOSTIC STUDIO</div>
       <h1>Dublin Property Value &amp; Transit Premium Engine</h1>
-      <div class="sub">HPM09-detrended gradient boosting, within-postcode fixed-effects hedonic regression, SHAP explainability, and 2025–2026 residual diagnosis.</div>
+      <div class="sub">HPM09-detrended gradient boosting, within-postcode fixed-effects hedonic regression, SHAP explainability, and 2025–2026 holdout residual diagnostics.</div>
     </div>
-    <span class="pill">259k+ Dublin Sales &middot; 2010–2026</span>
-  </div>
-  <div class="kpis" id="kpis"></div>
-  <div class="grid">
-    <div class="card">
-      <h2>Temporal Holdout (2025–2026): Raw vs HPM09-Detrended</h2>
-      <div class="cnote">Detrending target by CSO HPM09 removes post-2024 macro inflation bias for tree ensembles.</div>
-      <table id="mTbl"></table>
+    <div class="status-pills">
+      <span class="pill cyan">259,102 Sales &middot; 2010–2026</span>
+      <span class="pill">Zero-CDN Inline SVG</span>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <main class="grid">
+    <!-- Chart 1: Model Comparison Bullet/Range Chart -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Model Comparison: Raw vs HPM09-Detrended</h2>
+        <span class="tag cyan">Chart 01 &middot; Bullet / Range</span>
+      </div>
+      <div class="cnote">Temporal holdout (2025–2026). Dumbbells show shift from Raw baseline (violet) to HPM09-Detrended (cyan/emerald) across MAE, R&sup2;, and median bias.</div>
+      <div class="svg-wrap">
+        <svg id="modelSvg" viewBox="0 0 580 285"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch round" style="background:var(--violet)"></span>Raw target</span>
+        <span class="legend-item"><span class="swatch round" style="background:var(--cyan)"></span>HPM09-Detrended</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--emerald)"></span>Improvement delta</span>
+      </div>
       <div class="fe-box" id="feBox"></div>
-    </div>
-    <div class="card">
-      <h2>Top SHAP Feature Importance (Detrended XGBoost)</h2>
-      <div class="cnote">Mean |SHAP| contribution on log(price / HPM09) scale.</div>
-      <div id="shapBars"></div>
-    </div>
-    <div class="card full">
-      <h2>Residual Diagnosis Panel (2025–2026 Holdout Sales)</h2>
-      <div class="cnote" id="diagSubtitle"></div>
-      <div class="diag-grid">
+    </section>
+
+    <!-- Chart 3: Feature Importance Horizontal Bar / Tornado Chart -->
+    <section class="card">
+      <div class="card-head">
+        <h2>SHAP Feature Importance (Detrended XGBoost)</h2>
+        <span class="tag violet">Chart 02 &middot; Tornado / Bar</span>
+      </div>
+      <div class="cnote">Mean |SHAP| contribution on <span class="mono">log(price / HPM09)</span> scale. Highlights spatial/postcode dominance vs LUAS/DART proximity and temporal drivers.</div>
+      <div class="svg-wrap">
+        <svg id="shapSvg" viewBox="0 0 580 325"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--violet)"></span>Spatial / Postcode</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--cyan)"></span>LUAS / DART Transit</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--emerald)"></span>Temporal / Tax / New</span>
+      </div>
+    </section>
+
+    <!-- Chart 2: Predicted vs Actual Residual Scatter Plot -->
+    <section class="card full">
+      <div class="card-head">
         <div>
-          <svg id="scatterSvg" viewBox="0 0 560 320" style="width:100%;height:auto;background:#f8fafc;border:1px solid var(--border);border-radius:14px;"></svg>
+          <h2>Predicted vs Actual Residual Scatter (2025–2026 Holdout)</h2>
+          <div class="cnote" id="diagSubtitle" style="margin-bottom:0"></div>
         </div>
-        <div>
-          <div style="font-size:0.8rem;font-weight:650;color:var(--text);margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">Why Residuals Persist: Omitted PPR Attributes</div>
-          <div id="omitList"></div>
+        <div class="chips" id="scatterChips" style="margin-bottom:0">
+          <button class="chip active" data-mode="all">All Sales</button>
+          <button class="chip" data-mode="0">Second-Hand</button>
+          <button class="chip" data-mode="1">New Build</button>
         </div>
       </div>
-    </div>
-    <div class="card full">
-      <h2>Dublin Area Explorer (2025+ Median Price, Transit Proximity &amp; Gross Yield)</h2>
-      <input id="filterBox" placeholder="Filter postcode or town (e.g. D04, D15, Swords)..." />
-      <table id="aTbl"></table>
-    </div>
-  </div>
-  <div class="foot">Official Irish Public Open Data &middot; PSRA PPR + TFI GTFS + CSO HPM09 &amp; RIA02</div>
+      <div class="diag-grid" style="margin-top:12px">
+        <div>
+          <div class="svg-wrap">
+            <svg id="scatterSvg" viewBox="0 0 640 365"></svg>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--cyan)"></span>Ideal 45&deg; line (y = x)</span>
+            <span class="legend-item"><span class="swatch" style="background:rgba(34,211,238,0.22);border:1px solid rgba(34,211,238,0.5)"></span>&plusmn;&euro;200k error band</span>
+            <span class="legend-item"><span class="swatch round" style="background:var(--emerald)"></span>|Residual| &le; &euro;250k</span>
+            <span class="legend-item"><span class="swatch round" style="background:var(--rose)"></span>Outlier |Residual| &gt; &euro;250k</span>
+          </div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Omitted PPR Attributes (Size / BER / Condition)</div>
+          <div id="omitList"></div>
+          <div class="mono" style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin:12px 0 6px;">Highest Dispersion Postcodes</div>
+          <div class="table-scroll">
+            <table id="dispTbl"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chart 4: Transit-Distance Price Decay Curve -->
+    <section class="card full">
+      <div class="card-head">
+        <div>
+          <h2>Transit-Distance Price Decay Curve (2025+ Median Price vs Nearest LUAS/DART)</h2>
+          <div class="cnote" style="margin-bottom:0">All 31 Dublin postcodes plotted by nearest heavy/light rail distance with the FE-controlled decay slope (<span class="mono">-1.28%/km</span>) overlaid.</div>
+        </div>
+        <span class="tag emerald">Chart 04 &middot; Interactive Decay</span>
+      </div>
+      <div class="chips" id="postcodeChips" style="margin-top:10px"></div>
+      <div class="svg-wrap">
+        <svg id="decaySvg" viewBox="0 0 1120 330"></svg>
+      </div>
+      <div class="decay-stats" id="decayStats"></div>
+    </section>
+
+    <!-- Area Explorer Table -->
+    <section class="card full">
+      <div class="controls">
+        <div>
+          <h2>Dublin Area Explorer</h2>
+          <div class="cnote" style="margin-bottom:0">2025+ median price, nearest LUAS/DART distance, daily transit trips within 2.5km, and estimated gross yield.</div>
+        </div>
+        <input id="filterBox" placeholder="Filter postcode or town (e.g. D04, D15, Swords)..." />
+      </div>
+      <div class="table-scroll">
+        <table id="aTbl"></table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Official Irish Public Open Data &middot; PSRA PPR + TFI GTFS + CSO HPM09 &amp; RIA02 &middot; Precision ML Diagnostic Studio</footer>
 </div>
+
 <script>
-const D = {"kpis": {"total_dublin_sales": 259102, "ml_rows": 218780, "match_rate_pct": 89.1, "latest_year": 2026, "latest_median_eur": 475721.0, "dublin_rent_2025_eur": 2158.8, "best_model": "XGBoost (HPM09-Detrended)", "best_holdout_mae": 186904.0, "best_holdout_r2": 0.2615, "raw_xgb_holdout_mae": 188184.0, "raw_xgb_holdout_r2": 0.2357, "detrended_xgb_holdout_mae": 186904.0, "detrended_xgb_holdout_r2": 0.2615, "top_area_label": "A94 (\u20ac815k)", "transit_premium_eur": 85000.0, "fe_controlled_2_5km_eur": 23637.0, "fe_controlled_pct_per_km": -1.28, "luas_stops": 128, "rail_stops": 58}, "annual": [{"sale_year": 2010, "sales_count": 6587, "median_price_eur": 272000.0, "mean_price_eur": 331906.0}, {"sale_year": 2011, "sales_count": 5545, "median_price_eur": 245000.0, "mean_price_eur": 311379.0}, {"sale_year": 2012, "sales_count": 8265, "median_price_eur": 215000.0, "mean_price_eur": 284148.0}, {"sale_year": 2013, "sales_count": 9579, "median_price_eur": 234500.0, "mean_price_eur": 308597.0}, {"sale_year": 2014, "sales_count": 13684, "median_price_eur": 258000.0, "mean_price_eur": 332529.0}, {"sale_year": 2015, "sales_count": 14685, "median_price_eur": 275000.0, "mean_price_eur": 345835.0}, {"sale_year": 2016, "sales_count": 15139, "median_price_eur": 300000.0, "mean_price_eur": 380799.0}, {"sale_year": 2017, "sales_count": 17044, "median_price_eur": 327000.0, "mean_price_eur": 409490.0}, {"sale_year": 2018, "sales_count": 17671, "median_price_eur": 343612.0, "mean_price_eur": 425404.0}, {"sale_year": 2019, "sales_count": 17350, "median_price_eur": 345000.0, "mean_price_eur": 423256.0}, {"sale_year": 2020, "sales_count": 14052, "median_price_eur": 360000.0, "mean_price_eur": 433706.0}, {"sale_year": 2021, "sales_count": 16368, "median_price_eur": 380000.0, "mean_price_eur": 474170.0}, {"sale_year": 2022, "sales_count": 17550, "median_price_eur": 405000.0, "mean_price_eur": 503757.0}, {"sale_year": 2023, "sales_count": 17911, "median_price_eur": 418502.0, "mean_price_eur": 509138.0}, {"sale_year": 2024, "sales_count": 17976, "median_price_eur": 445000.0, "mean_price_eur": 543933.0}, {"sale_year": 2025, "sales_count": 18337, "median_price_eur": 472500.0, "mean_price_eur": 568781.0}, {"sale_year": 2026, "sales_count": 17522, "median_price_eur": 475721.0, "mean_price_eur": 582369.0}], "areas": [{"area_key": 1, "area_code": "A94", "area_name": "Blackrock / Monkstown / Stillorgan", "lat": 53.2967, "lon": -6.1782, "dist_city_centre_km": 7.78, "nearest_luas_km": 2.75, "nearest_rail_km": 0.67, "nearest_transit_km": 0.67, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1329, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1284, "median_price_eur": 815388.5, "mean_price_eur": 904584.0703271028, "new_build_share_pct": 7.2, "est_gross_yield_pct": 3.18}, {"area_key": 8, "area_code": "D06", "area_name": "Dublin 6 (Ranelagh / Rathmines)", "lat": 53.321, "lon": -6.265, "dist_city_centre_km": 2.95, "nearest_luas_km": 0.68, "nearest_rail_km": 2.72, "nearest_transit_km": 0.68, "transit_stops_2_5km": 18, "daily_transit_trips_2_5km": 9801, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 910, "median_price_eur": 773000.0, "mean_price_eur": 974583.1312307692, "new_build_share_pct": 1.2, "est_gross_yield_pct": 3.35}, {"area_key": 16, "area_code": "D14", "area_name": "Dublin 14 (Dundrum / Rathfarnham)", "lat": 53.2935, "lon": -6.2547, "dist_city_centre_km": 5.99, "nearest_luas_km": 0.64, "nearest_rail_km": 4.18, "nearest_transit_km": 0.64, "transit_stops_2_5km": 10, "daily_transit_trips_2_5km": 5446, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1089, "median_price_eur": 737000.0, "mean_price_eur": 803296.8687695133, "new_build_share_pct": 7.5, "est_gross_yield_pct": 3.52}, {"area_key": 24, "area_code": "D6W", "area_name": "Dublin 6W (Terenure / Templeogue)", "lat": 53.3068, "lon": -6.298, "dist_city_centre_km": 5.19, "nearest_luas_km": 3.09, "nearest_rail_km": 4.41, "nearest_transit_km": 3.09, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 578, "median_price_eur": 719000.0, "mean_price_eur": 794455.4387716263, "new_build_share_pct": 0.5, "est_gross_yield_pct": 3.6}, {"area_key": 6, "area_code": "D04", "area_name": "Dublin 4 (Ballsbridge / Donnybrook)", "lat": 53.3296, "lon": -6.2292, "dist_city_centre_km": 2.8, "nearest_luas_km": 1.83, "nearest_rail_km": 0.49, "nearest_transit_km": 0.49, "transit_stops_2_5km": 26, "daily_transit_trips_2_5km": 12285, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1503, "median_price_eur": 685000.0, "mean_price_eur": 863272.5087558217, "new_build_share_pct": 11.7, "est_gross_yield_pct": 3.78}, {"area_key": 2, "area_code": "A96", "area_name": "D\u00fan Laoghaire / Dalkey / Killiney", "lat": 53.2792, "lon": -6.1288, "dist_city_centre_km": 11.5, "nearest_luas_km": 3.62, "nearest_rail_km": 0.45, "nearest_transit_km": 0.45, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1674, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1534, "median_price_eur": 670000.0, "mean_price_eur": 813283.3452672751, "new_build_share_pct": 20.2, "est_gross_yield_pct": 3.87}, {"area_key": 18, "area_code": "D16", "area_name": "Dublin 16 (Ballinteer / Knocklyon)", "lat": 53.2793, "lon": -6.2886, "dist_city_centre_km": 7.81, "nearest_luas_km": 3.23, "nearest_rail_km": 6.9, "nearest_transit_km": 3.23, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 982, "median_price_eur": 641000.0, "mean_price_eur": 668984.2251425663, "new_build_share_pct": 2.2, "est_gross_yield_pct": 4.04}, {"area_key": 27, "area_code": "K36", "area_name": "Malahide / Portmarnock", "lat": 53.4494, "lon": -6.1539, "dist_city_centre_km": 13.32, "nearest_luas_km": 12.3, "nearest_rail_km": 0.21, "nearest_transit_km": 0.21, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 268, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1034, "median_price_eur": 615000.0, "mean_price_eur": 705510.4239748549, "new_build_share_pct": 26.5, "est_gross_yield_pct": 4.21}, {"area_key": 20, "area_code": "D18", "area_name": "Dublin 18 (Sandyford / Leopardstown / Cabinteely)", "lat": 53.2665, "lon": -6.1986, "dist_city_centre_km": 9.84, "nearest_luas_km": 0.53, "nearest_rail_km": 4.24, "nearest_transit_km": 0.53, "transit_stops_2_5km": 17, "daily_transit_trips_2_5km": 6784, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 2093, "median_price_eur": 605000.0, "mean_price_eur": 687731.1894218825, "new_build_share_pct": 28.0, "est_gross_yield_pct": 4.28}, {"area_key": 26, "area_code": "K34", "area_name": "Skerries", "lat": 53.5818, "lon": -6.1103, "dist_city_centre_km": 27.87, "nearest_luas_km": 26.39, "nearest_rail_km": 1.04, "nearest_transit_km": 1.04, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 109, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 256, "median_price_eur": 552500.0, "mean_price_eur": 576259.469140625, "new_build_share_pct": 6.6, "est_gross_yield_pct": 4.69}, {"area_key": 5, "area_code": "D03", "area_name": "Dublin 3 (Clontarf / Drumcondra)", "lat": 53.3646, "lon": -6.2248, "dist_city_centre_km": 2.98, "nearest_luas_km": 1.83, "nearest_rail_km": 0.21, "nearest_transit_km": 0.21, "transit_stops_2_5km": 17, "daily_transit_trips_2_5km": 7181, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1116, "median_price_eur": 523614.5, "mean_price_eur": 628824.6986648745, "new_build_share_pct": 5.4, "est_gross_yield_pct": 4.95}, {"area_key": 15, "area_code": "D13", "area_name": "Dublin 13 (Howth / Sutton / Baldoyle)", "lat": 53.3926, "lon": -6.126, "dist_city_centre_km": 10.17, "nearest_luas_km": 8.43, "nearest_rail_km": 0.67, "nearest_transit_km": 0.67, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1291, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1256, "median_price_eur": 512250.0, "mean_price_eur": 598574.9497850318, "new_build_share_pct": 4.1, "est_gross_yield_pct": 5.06}, {"area_key": 7, "area_code": "D05", "area_name": "Dublin 5 (Raheny / Coolock)", "lat": 53.3849, "lon": -6.1856, "dist_city_centre_km": 6.42, "nearest_luas_km": 4.99, "nearest_rail_km": 0.76, "nearest_transit_km": 0.76, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1718, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1023, "median_price_eur": 505000.0, "mean_price_eur": 546340.6655816226, "new_build_share_pct": 10.6, "est_gross_yield_pct": 5.13}, {"area_key": 11, "area_code": "D09", "area_name": "Dublin 9 (Glasnevin / Santry)", "lat": 53.3842, "lon": -6.2598, "dist_city_centre_km": 4.1, "nearest_luas_km": 2.65, "nearest_rail_km": 2.36, "nearest_transit_km": 2.36, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 224, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1188, "median_price_eur": 494250.0, "mean_price_eur": 540655.5294444445, "new_build_share_pct": 3.5, "est_gross_yield_pct": 5.24}, {"area_key": 14, "area_code": "D12", "area_name": "Dublin 12 (Crumlin / Walkinstown)", "lat": 53.3186, "lon": -6.3204, "dist_city_centre_km": 5.17, "nearest_luas_km": 1.48, "nearest_rail_km": 3.57, "nearest_transit_km": 1.48, "transit_stops_2_5km": 12, "daily_transit_trips_2_5km": 7068, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1201, "median_price_eur": 474950.0, "mean_price_eur": 487742.835970025, "new_build_share_pct": 2.3, "est_gross_yield_pct": 5.45}, {"area_key": 9, "area_code": "D07", "area_name": "Dublin 7 (Smithfield / Stoneybatter)", "lat": 53.3563, "lon": -6.2869, "dist_city_centre_km": 2.1, "nearest_luas_km": 0.63, "nearest_rail_km": 1.18, "nearest_transit_km": 0.63, "transit_stops_2_5km": 44, "daily_transit_trips_2_5km": 21485, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1219, "median_price_eur": 474000.0, "mean_price_eur": 509507.8148646432, "new_build_share_pct": 3.3, "est_gross_yield_pct": 5.47}, {"area_key": 21, "area_code": "D20", "area_name": "Dublin 20 (Chapelizod / Palmerstown)", "lat": 53.3484, "lon": -6.3596, "dist_city_centre_km": 6.67, "nearest_luas_km": 2.64, "nearest_rail_km": 2.04, "nearest_transit_km": 2.04, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 108, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 232, "median_price_eur": 460000.0, "mean_price_eur": 485987.02068965515, "new_build_share_pct": 0.0, "est_gross_yield_pct": 5.63}, {"area_key": 31, "area_code": "K78", "area_name": "Lucan", "lat": 53.3568, "lon": -6.4494, "dist_city_centre_km": 12.67, "nearest_luas_km": 6.91, "nearest_rail_km": 2.63, "nearest_transit_km": 2.63, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1563, "median_price_eur": 453744.49, "mean_price_eur": 474501.6580166347, "new_build_share_pct": 43.1, "est_gross_yield_pct": 5.71}, {"area_key": 4, "area_code": "D02", "area_name": "Dublin 2 (South Inner City)", "lat": 53.3382, "lon": -6.2591, "dist_city_centre_km": 1.01, "nearest_luas_km": 0.17, "nearest_rail_km": 0.92, "nearest_transit_km": 0.17, "transit_stops_2_5km": 61, "daily_transit_trips_2_5km": 30835, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 505, "median_price_eur": 453500.0, "mean_price_eur": 573221.4537821782, "new_build_share_pct": 2.4, "est_gross_yield_pct": 5.71}, {"area_key": 30, "area_code": "K67", "area_name": "Swords / Donabate", "lat": 53.4597, "lon": -6.2181, "dist_city_centre_km": 12.79, "nearest_luas_km": 11.06, "nearest_rail_km": 4.21, "nearest_transit_km": 4.21, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1646, "median_price_eur": 440528.0, "mean_price_eur": 446908.502764277, "new_build_share_pct": 43.1, "est_gross_yield_pct": 5.88}, {"area_key": 28, "area_code": "K45", "area_name": "Lusk", "lat": 53.5262, "lon": -6.1669, "dist_city_centre_km": 20.81, "nearest_luas_km": 19.18, "nearest_rail_km": 1.65, "nearest_transit_km": 1.65, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 108, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 377, "median_price_eur": 440484.58, "mean_price_eur": 440798.2330503979, "new_build_share_pct": 60.7, "est_gross_yield_pct": 5.88}, {"area_key": 29, "area_code": "K56", "area_name": "Rush", "lat": 53.5226, "lon": -6.0913, "dist_city_centre_km": 22.44, "nearest_luas_km": 21.42, "nearest_rail_km": 3.47, "nearest_transit_km": 3.47, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 403, "median_price_eur": 427312.8, "mean_price_eur": 437836.58888337464, "new_build_share_pct": 56.6, "est_gross_yield_pct": 6.06}, {"area_key": 17, "area_code": "D15", "area_name": "Dublin 15 (Blanchardstown / Castleknock)", "lat": 53.3886, "lon": -6.3755, "dist_city_centre_km": 8.99, "nearest_luas_km": 5.47, "nearest_rail_km": 0.83, "nearest_transit_km": 0.83, "transit_stops_2_5km": 3, "daily_transit_trips_2_5km": 528, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 2749, "median_price_eur": 427312.78, "mean_price_eur": 474512.05322299013, "new_build_share_pct": 18.4, "est_gross_yield_pct": 6.06}, {"area_key": 10, "area_code": "D08", "area_name": "Dublin 8 (Portobello / Kilmainham)", "lat": 53.3358, "lon": -6.2932, "dist_city_centre_km": 2.6, "nearest_luas_km": 0.29, "nearest_rail_km": 1.18, "nearest_transit_km": 0.29, "transit_stops_2_5km": 35, "daily_transit_trips_2_5km": 19421, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1436, "median_price_eur": 411000.0, "mean_price_eur": 476543.21625348186, "new_build_share_pct": 0.1, "est_gross_yield_pct": 6.3}, {"area_key": 23, "area_code": "D24", "area_name": "Dublin 24 (Tallaght / Firhouse)", "lat": 53.2859, "lon": -6.3647, "dist_city_centre_km": 9.79, "nearest_luas_km": 0.68, "nearest_rail_km": 5.43, "nearest_transit_km": 0.68, "transit_stops_2_5km": 12, "daily_transit_trips_2_5km": 5946, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1918, "median_price_eur": 400000.0, "mean_price_eur": 411739.7712669447, "new_build_share_pct": 8.1, "est_gross_yield_pct": 6.48}, {"area_key": 22, "area_code": "D22", "area_name": "Dublin 22 (Clondalkin)", "lat": 53.321, "lon": -6.3955, "dist_city_centre_km": 9.52, "nearest_luas_km": 1.76, "nearest_rail_km": 1.55, "nearest_transit_km": 1.55, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1389, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1037, "median_price_eur": 382000.0, "mean_price_eur": 388430.88228543877, "new_build_share_pct": 14.3, "est_gross_yield_pct": 6.78}, {"area_key": 3, "area_code": "D01", "area_name": "Dublin 1 (North Inner City)", "lat": 53.3522, "lon": -6.2564, "dist_city_centre_km": 0.57, "nearest_luas_km": 0.29, "nearest_rail_km": 0.46, "nearest_transit_km": 0.29, "transit_stops_2_5km": 55, "daily_transit_trips_2_5km": 26597, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 640, "median_price_eur": 369000.0, "mean_price_eur": 418654.51678125, "new_build_share_pct": 0.5, "est_gross_yield_pct": 7.02}, {"area_key": 13, "area_code": "D11", "area_name": "Dublin 11 (Finglas)", "lat": 53.3945, "lon": -6.2966, "dist_city_centre_km": 5.81, "nearest_luas_km": 2.47, "nearest_rail_km": 2.43, "nearest_transit_km": 2.43, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1047, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1025, "median_price_eur": 355000.0, "mean_price_eur": 397973.2472780488, "new_build_share_pct": 1.1, "est_gross_yield_pct": 7.3}, {"area_key": 25, "area_code": "K32", "area_name": "Balbriggan / Balrothery", "lat": 53.6108, "lon": -6.1835, "dist_city_centre_km": 29.72, "nearest_luas_km": 27.58, "nearest_rail_km": 0.14, "nearest_transit_km": 0.14, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 109, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 620, "median_price_eur": 350000.0, "mean_price_eur": 351720.34772580647, "new_build_share_pct": 22.6, "est_gross_yield_pct": 7.4}, {"area_key": 19, "area_code": "D17", "area_name": "Dublin 17 (Coolock / Darndale)", "lat": 53.397, "lon": -6.1973, "dist_city_centre_km": 6.88, "nearest_luas_km": 5.81, "nearest_rail_km": 2.08, "nearest_transit_km": 2.08, "transit_stops_2_5km": 2, "daily_transit_trips_2_5km": 662, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 276, "median_price_eur": 335000.0, "mean_price_eur": 368242.1011594203, "new_build_share_pct": 5.1, "est_gross_yield_pct": 7.73}, {"area_key": 12, "area_code": "D10", "area_name": "Dublin 10 (Ballyfermot)", "lat": 53.3436, "lon": -6.3536, "dist_city_centre_km": 6.29, "nearest_luas_km": 2.0, "nearest_rail_km": 1.98, "nearest_transit_km": 1.98, "transit_stops_2_5km": 7, "daily_transit_trips_2_5km": 3642, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 280, "median_price_eur": 332250.0, "mean_price_eur": 334265.6964285714, "new_build_share_pct": 0.0, "est_gross_yield_pct": 7.8}], "models": [{"name": "Ridge Regression", "raw_mae": 188739.0, "raw_r2": 0.2551, "raw_bias": 1472.0, "det_mae": 188496.0, "det_r2": 0.2553, "det_bias": -6022.0}, {"name": "Random Forest", "raw_mae": 190539.0, "raw_r2": 0.2183, "raw_bias": -30533.0, "det_mae": 189197.0, "det_r2": 0.248, "det_bias": 7354.0}, {"name": "XGBoost", "raw_mae": 188184.0, "raw_r2": 0.2357, "raw_bias": -26878.0, "det_mae": 186904.0, "det_r2": 0.2615, "det_bias": 9185.0}], "fixed_effects": {"specification": "log(sale_price_eur) ~ nearest_transit_km + C(postcode) + C(sale_year) + is_new_build", "raw_uncontrolled_gap_eur": 85000.0, "all_years_2010_2026": {"log_model": {"n_obs": 145178, "n_postcodes": 21, "n_localities": 87, "r2": 0.3858, "dist_coef": -0.01148, "dist_se": 0.001645, "dist_t": -6.98, "dist_p": 3.017e-12, "is_new_coef": -0.00842, "is_new_se": 0.003442, "is_new_t": -2.45}, "eur_model": {"n_obs": 145178, "n_postcodes": 21, "n_localities": 87, "r2": 0.2781, "dist_coef": -5935.535972, "dist_se": 1044.405427, "dist_t": -5.68, "dist_p": 1.325e-08, "is_new_coef": -22575.945284, "is_new_se": 2184.842735, "is_new_t": -10.33}, "pct_per_km": -1.14}, "recent_2024_plus": {"log_model": {"n_obs": 28921, "n_postcodes": 21, "n_localities": 87, "r2": 0.2548, "dist_coef": -0.012922, "dist_se": 0.003598, "dist_t": -3.59, "dist_p": 0.0003291, "is_new_coef": -0.019032, "is_new_se": 0.007432, "is_new_t": -2.56}, "eur_model": {"n_obs": 28921, "n_postcodes": 21, "n_localities": 87, "r2": 0.2178, "dist_coef": -9454.643287, "dist_se": 2842.928311, "dist_t": -3.33, "dist_p": 0.0008832, "is_new_coef": -53444.494028, "is_new_se": 5872.6312, "is_new_t": -9.1}, "median_price_eur": 505000.0, "pct_per_km": -1.28, "eur_per_km": -9455.0, "implied_2_5km_closer_eur": 23637.0, "implied_2_5km_closer_pct": 3.28}}, "shap_top": [{"feature": "lat", "mean_abs_shap": 0.1367}, {"feature": "lon", "mean_abs_shap": 0.1274}, {"feature": "nearest_rail_km", "mean_abs_shap": 0.0319}, {"feature": "sale_year", "mean_abs_shap": 0.0318}, {"feature": "nearest_luas_km", "mean_abs_shap": 0.021}, {"feature": "dist_city_centre_km", "mean_abs_shap": 0.0157}, {"feature": "vat_exclusive", "mean_abs_shap": 0.0153}, {"feature": "has_eircode", "mean_abs_shap": 0.0125}, {"feature": "area_code_D6W", "mean_abs_shap": 0.0124}, {"feature": "sale_month", "mean_abs_shap": 0.0114}, {"feature": "is_new_build", "mean_abs_shap": 0.0096}, {"feature": "area_code_D24", "mean_abs_shap": 0.0088}], "residual_diagnosis": {"holdout_period": "2025\u20132026", "n_holdout_sales": 32973, "raw_xgb_mae_eur": 188184.0, "detrended_xgb_mae_eur": 186904.0, "raw_xgb_r2_log": 0.2357, "detrended_xgb_r2_log": 0.2615, "raw_xgb_median_bias_eur": -26878.0, "detrended_xgb_median_bias_eur": 9185.0, "p50_abs_err_eur": 111218.0, "p90_abs_err_eur": 397763.0, "unexplained_log_variance_pct": 73.8, "omitted_ppr_attributes": [{"attribute": "Internal Floor Area (sq.m.)", "impact": "Primary driver of within-postcode dispersion (e.g. a 55 sq.m. 1-bed apartment vs a 180 sq.m. 4-bed period house in D04 share identical postcode/transit features)."}, {"attribute": "BER Energy Rating (A1\u2013G)", "impact": "SEAI/CSO studies show A/B-rated Dublin homes command a material green premium over E\u2013G rated stock, unrecorded in PSRA PPR."}, {"attribute": "Property Condition & Turnkey Renovations", "impact": "Derelict/probate sales vs architect-renovated turnkey homes create large negative/positive residuals within the same street."}, {"attribute": "Property Sub-Type & Bedroom Count", "impact": "PPR distinguishes only New vs Second-Hand Dwelling; apartments, terraces, semi-detached, and detached homes are pooled together."}], "highest_dispersion_areas": [{"area_code": "D06", "sales": 910, "median_actual": 773000.0, "median_pred": 781822.0, "mae": 466599.0, "median_residual": -3642.0}, {"area_code": "D04", "sales": 1503, "median_actual": 685000.0, "median_pred": 757173.0, "mae": 384743.0, "median_residual": -90746.0}, {"area_code": "A94", "sales": 1284, "median_actual": 815388.0, "median_pred": 791116.0, "mae": 335215.0, "median_residual": 38211.0}, {"area_code": "A96", "sales": 1534, "median_actual": 670000.0, "median_pred": 779426.0, "mae": 325444.0, "median_residual": -53938.0}, {"area_code": "D14", "sales": 1089, "median_actual": 737000.0, "median_pred": 735100.0, "mae": 257716.0, "median_residual": 10936.0}, {"area_code": "D18", "sales": 2093, "median_actual": 605000.0, "median_pred": 624950.0, "mae": 256928.0, "median_residual": -44551.0}, {"area_code": "K36", "sales": 1034, "median_actual": 615000.0, "median_pred": 669330.0, "mae": 252851.0, "median_residual": -48986.0}, {"area_code": "D6W", "sales": 578, "median_actual": 719000.0, "median_pred": 722158.0, "mae": 252226.0, "median_residual": 8374.0}], "scatter_sample": [{"area": "A94", "year": 2025, "is_new": 0, "actual": 900000.0, "predicted": 791116.0, "residual": 108884.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 263582.0, "residual": 26418.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 420000.0, "predicted": 362249.0, "residual": 57751.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 425000.0, "predicted": 499897.0, "residual": -74897.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 637000.0, "predicted": 392820.0, "residual": 244180.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 451185.0, "residual": -1185.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 425000.0, "predicted": 562388.0, "residual": -137388.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 1335000.0, "predicted": 654389.0, "residual": 680611.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 440367.0, "predicted": 683188.0, "residual": -242821.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 427170.0, "residual": -107170.0}, {"area": "D05", "year": 2025, "is_new": 1, "actual": 521412.0, "predicted": 542576.0, "residual": -21164.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 460000.0, "predicted": 426705.0, "residual": 33295.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 1475000.0, "predicted": 628769.0, "residual": 846231.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 329830.0, "residual": 15170.0}, {"area": "K67", "year": 2025, "is_new": 1, "actual": 462555.0, "predicted": 475022.0, "residual": -12467.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 458441.0, "residual": 76559.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488345.0, "residual": -47816.0}, {"area": "K36", "year": 2026, "is_new": 1, "actual": 405286.0, "predicted": 681872.0, "residual": -276586.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 813694.0, "residual": -453694.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 1755000.0, "predicted": 797988.0, "residual": 957012.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 785000.0, "predicted": 549501.0, "residual": 235499.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 488345.0, "residual": -61032.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 590000.0, "predicted": 798480.0, "residual": -208480.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 684646.0, "residual": -374646.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 638065.0, "residual": -88065.0}, {"area": "K32", "year": 2026, "is_new": 0, "actual": 318000.0, "predicted": 321395.0, "residual": -3395.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 820000.0, "predicted": 430881.0, "residual": 389119.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 786000.0, "predicted": 431658.0, "residual": 354342.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 383000.0, "predicted": 339445.0, "residual": 43555.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 450000.0, "predicted": 426705.0, "residual": 23295.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 762000.0, "predicted": 588063.0, "residual": 173937.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 525000.0, "predicted": 539112.0, "residual": -14112.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 567500.0, "predicted": 531042.0, "residual": 36458.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 1130000.0, "predicted": 410563.0, "residual": 719437.0}, {"area": "D05", "year": 2026, "is_new": 0, "actual": 220000.0, "predicted": 536158.0, "residual": -316158.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 292000.0, "predicted": 378710.0, "residual": -86710.0}, {"area": "K45", "year": 2025, "is_new": 0, "actual": 390000.0, "predicted": 398320.0, "residual": -8320.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 810000.0, "predicted": 796231.0, "residual": 13769.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 510000.0, "predicted": 410563.0, "residual": 99437.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 805000.0, "predicted": 424139.0, "residual": 380861.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 1253155.0, "predicted": 745319.0, "residual": 507836.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 452000.0, "predicted": 360555.0, "residual": 91445.0}, {"area": "K32", "year": 2025, "is_new": 1, "actual": 352400.0, "predicted": 345167.0, "residual": 7233.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488613.0, "residual": -48084.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440528.0, "predicted": 481599.0, "residual": -41071.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 661709.0, "residual": -126709.0}, {"area": "K36", "year": 2025, "is_new": 1, "actual": 779736.0, "predicted": 662442.0, "residual": 117294.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 545000.0, "predicted": 642365.0, "residual": -97365.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 414000.0, "predicted": 504028.0, "residual": -90028.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 304000.0, "predicted": 365756.0, "residual": -61756.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 650000.0, "predicted": 551211.0, "residual": 98789.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 466000.0, "predicted": 811840.0, "residual": -345840.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 370000.0, "predicted": 474970.0, "residual": -104970.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 480176.0, "predicted": 461218.0, "residual": 18959.0}, {"area": "D22", "year": 2026, "is_new": 1, "actual": 436123.0, "predicted": 428733.0, "residual": 7391.0}, {"area": "K56", "year": 2026, "is_new": 0, "actual": 285000.0, "predicted": 424864.0, "residual": -139864.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 416000.0, "predicted": 776165.0, "residual": -360165.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 555000.0, "predicted": 612084.0, "residual": -57084.0}, {"area": "D10", "year": 2026, "is_new": 0, "actual": 275000.0, "predicted": 334856.0, "residual": -59856.0}, {"area": "D14", "year": 2026, "is_new": 1, "actual": 1123348.0, "predicted": 735046.0, "residual": 388302.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 480000.0, "predicted": 711829.0, "residual": -231829.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 660000.0, "predicted": 412393.0, "residual": 247607.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 412540.0, "residual": -77540.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 381585.0, "residual": -71585.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 401000.0, "predicted": 433461.0, "residual": -32461.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 1055000.0, "predicted": 567776.0, "residual": 487224.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 303000.0, "predicted": 309096.0, "residual": -6096.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 575000.0, "predicted": 821896.0, "residual": -246896.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 531000.0, "predicted": 395021.0, "residual": 135979.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 524564.0, "residual": -224564.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 486500.0, "predicted": 434854.0, "residual": 51646.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 320000.0, "predicted": 382076.0, "residual": -62076.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 355234.0, "predicted": 368197.0, "residual": -12963.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 371912.0, "residual": 303088.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 605000.0, "predicted": 540848.0, "residual": 64152.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 495000.0, "predicted": 504169.0, "residual": -9169.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 2870000.0, "predicted": 773167.0, "residual": 2096833.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 255000.0, "predicted": 412503.0, "residual": -157503.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 1330000.0, "predicted": 425179.0, "residual": 904821.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 585000.0, "predicted": 688937.0, "residual": -103937.0}, {"area": "D22", "year": 2025, "is_new": 1, "actual": 405285.0, "predicted": 416318.0, "residual": -11033.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 705000.0, "predicted": 633460.0, "residual": 71540.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 840000.0, "predicted": 787466.0, "residual": 52534.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 466960.0, "predicted": 488345.0, "residual": -21385.0}, {"area": "D13", "year": 2026, "is_new": 1, "actual": 837004.0, "predicted": 732815.0, "residual": 104189.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 383000.0, "predicted": 551084.0, "residual": -168084.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 400000.0, "predicted": 554119.0, "residual": -154119.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 651000.0, "predicted": 518448.0, "residual": 132552.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 316000.0, "predicted": 430032.0, "residual": -114032.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 840000.0, "predicted": 695905.0, "residual": 144095.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 220000.0, "predicted": 430881.0, "residual": -210881.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1485000.0, "predicted": 759457.0, "residual": 725543.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 375000.0, "predicted": 492273.0, "residual": -117273.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 1285000.0, "predicted": 574094.0, "residual": 710906.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 410000.0, "predicted": 340452.0, "residual": 69548.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 660792.0, "predicted": 692677.0, "residual": -31885.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 685000.0, "predicted": 784936.0, "residual": -99936.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 525000.0, "predicted": 447547.0, "residual": 77453.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 970000.0, "predicted": 719575.0, "residual": 250425.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 365000.0, "predicted": 551826.0, "residual": -186826.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 605000.0, "predicted": 543834.0, "residual": 61166.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 317420.0, "residual": 27580.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 596280.0, "residual": -56280.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 1260000.0, "predicted": 771626.0, "residual": 488374.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 468000.0, "predicted": 427500.0, "residual": 40500.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 726872.0, "predicted": 678807.0, "residual": 48065.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 290000.0, "predicted": 360045.0, "residual": -70045.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 305000.0, "predicted": 383503.0, "residual": -78503.0}, {"area": "D10", "year": 2026, "is_new": 0, "actual": 291000.0, "predicted": 322260.0, "residual": -31260.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 273128.0, "predicted": 458825.0, "residual": -185697.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 410000.0, "predicted": 354081.0, "residual": 55919.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 537444.0, "predicted": 689889.0, "residual": -152445.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 916000.0, "predicted": 797988.0, "residual": 118012.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 811372.0, "residual": -441372.0}, {"area": "A96", "year": 2025, "is_new": 1, "actual": 519823.0, "predicted": 536845.0, "residual": -17022.0}, {"area": "D15", "year": 2026, "is_new": 1, "actual": 502203.0, "predicted": 498633.0, "residual": 3570.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 568000.0, "predicted": 765695.0, "residual": -197695.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 880000.0, "predicted": 430360.0, "residual": 449640.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 625000.0, "predicted": 481407.0, "residual": 143593.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 670000.0, "predicted": 494570.0, "residual": 175430.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 815000.0, "predicted": 464279.0, "residual": 350721.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 1295000.0, "predicted": 427500.0, "residual": 867500.0}, {"area": "K78", "year": 2026, "is_new": 1, "actual": 412844.0, "predicted": 477484.0, "residual": -64640.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 680000.0, "predicted": 695905.0, "residual": -15905.0}, {"area": "D05", "year": 2025, "is_new": 1, "actual": 432854.0, "predicted": 542576.0, "residual": -109722.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 860000.0, "predicted": 753243.0, "residual": 106757.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 493000.0, "predicted": 441340.0, "residual": 51660.0}, {"area": "K34", "year": 2026, "is_new": 0, "actual": 640000.0, "predicted": 527756.0, "residual": 112244.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 330000.0, "predicted": 363856.0, "residual": -33856.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 427500.0, "predicted": 412503.0, "residual": 14997.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 360000.0, "predicted": 410563.0, "residual": -50563.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 330653.0, "predicted": 439803.0, "residual": -109150.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 845000.0, "predicted": 608158.0, "residual": 236842.0}, {"area": "D6W", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 683934.0, "residual": -8934.0}, {"area": "K67", "year": 2026, "is_new": 0, "actual": 465000.0, "predicted": 418288.0, "residual": 46712.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 515000.0, "predicted": 468277.0, "residual": 46723.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 475771.0, "predicted": 486634.0, "residual": -10863.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 555000.0, "predicted": 537189.0, "residual": 17811.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 410000.0, "predicted": 396762.0, "residual": 13238.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 431718.0, "predicted": 445950.0, "residual": -14232.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 418502.0, "predicted": 386501.0, "residual": 32001.0}, {"area": "K67", "year": 2025, "is_new": 1, "actual": 440529.0, "predicted": 475022.0, "residual": -34493.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 297000.0, "predicted": 525516.0, "residual": -228516.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 808983.0, "residual": -498983.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 605519.0, "residual": -285519.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 700000.0, "predicted": 688937.0, "residual": 11063.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 786020.0, "residual": -416020.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 295000.0, "predicted": 355793.0, "residual": -60793.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 420000.0, "predicted": 736131.0, "residual": -316131.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 356000.0, "predicted": 661709.0, "residual": -305709.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 930000.0, "predicted": 623273.0, "residual": 306727.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 765000.0, "predicted": 791116.0, "residual": -26116.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 471500.0, "predicted": 480525.0, "residual": -9025.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 345000.0, "predicted": 771626.0, "residual": -426626.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 510000.0, "predicted": 813694.0, "residual": -303694.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 1650000.0, "predicted": 770477.0, "residual": 879523.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 225000.0, "predicted": 442966.0, "residual": -217966.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 439919.0, "residual": 235081.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 850000.0, "predicted": 609664.0, "residual": 240336.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 475000.0, "predicted": 494742.0, "residual": -19742.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 990000.0, "predicted": 540848.0, "residual": 449152.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 465000.0, "predicted": 818867.0, "residual": -353867.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 260000.0, "predicted": 354081.0, "residual": -94081.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 1013216.0, "predicted": 678807.0, "residual": 334409.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 386000.0, "predicted": 317420.0, "residual": 68580.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 771000.0, "predicted": 583559.0, "residual": 187441.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 490000.0, "predicted": 474970.0, "residual": 15030.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 647000.0, "predicted": 508952.0, "residual": 138048.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 940000.0, "predicted": 765695.0, "residual": 174305.0}, {"area": "K67", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 420939.0, "residual": -60939.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 823788.0, "predicted": 677861.0, "residual": 145927.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 418502.0, "predicted": 450842.0, "residual": -32340.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 336500.0, "predicted": 654389.0, "residual": -317889.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 440528.0, "predicted": 456147.0, "residual": -15619.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 412540.0, "residual": -77540.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 375000.0, "predicted": 438944.0, "residual": -63944.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 665198.0, "predicted": 663890.0, "residual": 1308.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 768680.0, "residual": -423680.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 623047.0, "residual": -73047.0}, {"area": "A96", "year": 2025, "is_new": 1, "actual": 572687.0, "predicted": 536845.0, "residual": 35842.0}, {"area": "A94", "year": 2026, "is_new": 1, "actual": 683486.0, "predicted": 805128.0, "residual": -121642.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 500000.0, "predicted": 796231.0, "residual": -296231.0}, {"area": "K56", "year": 2025, "is_new": 1, "actual": 427300.0, "predicted": 405170.0, "residual": 22130.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 834790.0, "residual": -294790.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 387665.0, "predicted": 456147.0, "residual": -68481.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 736746.0, "residual": -201746.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 920000.0, "predicted": 817283.0, "residual": 102717.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 476000.0, "predicted": 503514.0, "residual": -27514.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 296053.0, "predicted": 650438.0, "residual": -354385.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 753000.0, "predicted": 489746.0, "residual": 263254.0}, {"area": "D18", "year": 2025, "is_new": 1, "actual": 630000.0, "predicted": 705562.0, "residual": -75562.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 499448.0, "residual": -199448.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 485000.0, "predicted": 633460.0, "residual": -148460.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 304000.0, "predicted": 382076.0, "residual": -78076.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 615000.0, "predicted": 577515.0, "residual": 37485.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 440000.0, "predicted": 433461.0, "residual": 6539.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 480000.0, "predicted": 530517.0, "residual": -50517.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 460000.0, "predicted": 601046.0, "residual": -141046.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 736131.0, "residual": -401131.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 530000.0, "predicted": 469842.0, "residual": 60158.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 592000.0, "predicted": 751461.0, "residual": -159461.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 753877.0, "predicted": 699845.0, "residual": 54032.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 237000.0, "predicted": 442966.0, "residual": -205966.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 414097.0, "predicted": 399697.0, "residual": 14400.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 435000.0, "predicted": 536114.0, "residual": -101114.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 470000.0, "predicted": 395021.0, "residual": 74979.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 370000.0, "predicted": 337468.0, "residual": 32532.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 200000.0, "predicted": 382394.0, "residual": -182394.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 380000.0, "predicted": 481262.0, "residual": -101262.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1425000.0, "predicted": 744547.0, "residual": 680453.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 1150000.0, "predicted": 667286.0, "residual": 482714.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 682000.0, "predicted": 630559.0, "residual": 51441.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 362249.0, "residual": 187751.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 691000.0, "predicted": 715787.0, "residual": -24787.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 725000.0, "predicted": 449316.0, "residual": 275684.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 850000.0, "predicted": 399380.0, "residual": 450620.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 498000.0, "predicted": 373452.0, "residual": 124548.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 603524.0, "predicted": 713724.0, "residual": -110200.0}, {"area": "D16", "year": 2026, "is_new": 1, "actual": 440528.0, "predicted": 722164.0, "residual": -281636.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 710000.0, "predicted": 776165.0, "residual": -66165.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 462000.0, "predicted": 753243.0, "residual": -291243.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 530000.0, "predicted": 499495.0, "residual": 30505.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 558000.0, "predicted": 472818.0, "residual": 85182.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 935000.0, "predicted": 438944.0, "residual": 496056.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 490000.0, "predicted": 736746.0, "residual": -246746.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488345.0, "residual": -47816.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 1150000.0, "predicted": 826590.0, "residual": 323410.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 634361.0, "predicted": 475852.0, "residual": 158510.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 615000.0, "predicted": 488863.0, "residual": 126137.0}, {"area": "D05", "year": 2026, "is_new": 0, "actual": 565000.0, "predicted": 522557.0, "residual": 42443.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 461135.0, "residual": 73865.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 725000.0, "predicted": 421849.0, "residual": 303151.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 440529.0, "predicted": 486260.0, "residual": -45731.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 356000.0, "predicted": 426705.0, "residual": -70705.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 412000.0, "predicted": 563891.0, "residual": -151891.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 782428.0, "residual": -482428.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 416000.0, "predicted": 421849.0, "residual": -5849.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 300000.0, "predicted": 398984.0, "residual": -98984.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 735000.0, "predicted": 549515.0, "residual": 185485.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 430000.0, "predicted": 555061.0, "residual": -125061.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 373163.0, "residual": 76837.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 770000.0, "predicted": 503054.0, "residual": 266946.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 210000.0, "predicted": 383503.0, "residual": -173503.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 505000.0, "predicted": 463678.0, "residual": 41322.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 280555.0, "predicted": 564096.0, "residual": -283541.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 260000.0, "predicted": 355793.0, "residual": -95793.0}, {"area": "K45", "year": 2026, "is_new": 0, "actual": 353000.0, "predicted": 427193.0, "residual": -74193.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 520000.0, "predicted": 401170.0, "residual": 118830.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 466000.0, "predicted": 504169.0, "residual": -38169.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 385000.0, "predicted": 443800.0, "residual": -58800.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 488000.0, "predicted": 530517.0, "residual": -42517.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 442642.0, "residual": -82642.0}, {"area": "K32", "year": 2025, "is_new": 0, "actual": 355000.0, "predicted": 314779.0, "residual": 40221.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 700000.0, "predicted": 528201.0, "residual": 171799.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 480000.0, "predicted": 481982.0, "residual": -1982.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 235000.0, "predicted": 342293.0, "residual": -107293.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 750000.0, "predicted": 639917.0, "residual": 110083.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 330000.0, "predicted": 356018.0, "residual": -26018.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 499448.0, "residual": 40552.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 273127.0, "predicted": 470909.0, "residual": -197782.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 409692.0, "predicted": 463271.0, "residual": -53580.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 230000.0, "predicted": 306580.0, "residual": -76580.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 470000.0, "predicted": 419872.0, "residual": 50128.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 361233.0, "predicted": 498170.0, "residual": -136937.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 1910000.0, "predicted": 807823.0, "residual": 1102177.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 628734.0, "residual": -93734.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 422907.0, "predicted": 674292.0, "residual": -251385.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 720000.0, "predicted": 468277.0, "residual": 251723.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 355000.0, "predicted": 396762.0, "residual": -41762.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 481000.0, "predicted": 605519.0, "residual": -124519.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 350000.0, "predicted": 398984.0, "residual": -48984.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 2160000.0, "predicted": 442642.0, "residual": 1717358.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 590000.0, "predicted": 744862.0, "residual": -154862.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 392000.0, "predicted": 447547.0, "residual": -55547.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 365000.0, "predicted": 441340.0, "residual": -76340.0}, {"area": "K78", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 487147.0, "residual": -46619.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 371000.0, "predicted": 416119.0, "residual": -45119.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 491000.0, "predicted": 462442.0, "residual": 28558.0}, {"area": "K32", "year": 2025, "is_new": 0, "actual": 253000.0, "predicted": 328933.0, "residual": -75933.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 760000.0, "predicted": 622104.0, "residual": 137896.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 655000.0, "predicted": 422499.0, "residual": 232501.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 690000.0, "predicted": 726064.0, "residual": -36064.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 475000.0, "predicted": 853562.0, "residual": -378562.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 343000.0, "predicted": 350354.0, "residual": -7354.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 321000.0, "predicted": 664869.0, "residual": -343869.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 671000.0, "predicted": 422755.0, "residual": 248245.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 1030000.0, "predicted": 648555.0, "residual": 381445.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 1075000.0, "predicted": 772722.0, "residual": 302278.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 578000.0, "predicted": 667286.0, "residual": -89286.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 600000.0, "predicted": 378387.0, "residual": 221613.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 430000.0, "predicted": 643940.0, "residual": -213940.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 1065000.0, "predicted": 650438.0, "residual": 414562.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 1550000.0, "predicted": 786020.0, "residual": 763980.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 592500.0, "predicted": 782428.0, "residual": -189928.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 525000.0, "predicted": 462412.0, "residual": 62588.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 795000.0, "predicted": 510036.0, "residual": 284964.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 436123.0, "predicted": 425881.0, "residual": 10242.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 336000.0, "predicted": 378387.0, "residual": -42387.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 2250000.0, "predicted": 761373.0, "residual": 1488627.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1225000.0, "predicted": 784497.0, "residual": 440503.0}, {"area": "K45", "year": 2026, "is_new": 1, "actual": 436123.0, "predicted": 452719.0, "residual": -16595.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 349501.0, "residual": -29501.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 460000.0, "predicted": 723659.0, "residual": -263659.0}, {"area": "K34", "year": 2026, "is_new": 0, "actual": 760000.0, "predicted": 527756.0, "residual": 232244.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 591000.0, "predicted": 440896.0, "residual": 150104.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 630000.0, "predicted": 639917.0, "residual": -9917.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 395000.0, "predicted": 440394.0, "residual": -45394.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 487000.0, "predicted": 373947.0, "residual": 113053.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 436123.0, "predicted": 428250.0, "residual": 7873.0}, {"area": "K45", "year": 2026, "is_new": 0, "actual": 445000.0, "predicted": 429969.0, "residual": 15031.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 495000.0, "predicted": 444291.0, "residual": 50709.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 643940.0, "residual": -108940.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 531000.0, "predicted": 744547.0, "residual": -213547.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 440528.0, "predicted": 450415.0, "residual": -9887.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 565197.0, "residual": -25197.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 645000.0, "predicted": 630559.0, "residual": 14441.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 520000.0, "predicted": 387693.0, "residual": 132307.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 570000.0, "predicted": 692919.0, "residual": -122919.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 521000.0, "predicted": 468277.0, "residual": 52723.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 411946.0, "residual": -121946.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 1358679.0, "predicted": 448117.0, "residual": 910562.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 385239.0, "predicted": 628769.0, "residual": -243530.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1280000.0, "predicted": 762819.0, "residual": 517181.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 500000.0, "predicted": 453749.0, "residual": 46251.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 220000.0, "predicted": 412540.0, "residual": -192540.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 753906.0, "residual": -383906.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 352422.0, "predicted": 467964.0, "residual": -115542.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 386000.0, "predicted": 599757.0, "residual": -213757.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 784497.0, "residual": -334497.0}, {"area": "A94", "year": 2026, "is_new": 1, "actual": 660793.0, "predicted": 738440.0, "residual": -77647.0}, {"area": "D07", "year": 2026, "is_new": 1, "actual": 438767.0, "predicted": 717573.0, "residual": -278807.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 305000.0, "predicted": 382076.0, "residual": -77076.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 394000.0, "predicted": 469648.0, "residual": -75648.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 900000.0, "predicted": 557363.0, "residual": 342637.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 150000.0, "predicted": 750919.0, "residual": -600919.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 421833.0, "residual": -51833.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 440000.0, "predicted": 470645.0, "residual": -30645.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 500000.0, "predicted": 348565.0, "residual": 151435.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 620000.0, "predicted": 444291.0, "residual": 175709.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 387693.0, "residual": -77693.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 455000.0, "predicted": 654389.0, "residual": -199389.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 118000.0, "predicted": 485092.0, "residual": -367092.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 425000.0, "predicted": 461135.0, "residual": -36135.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 278333.0, "predicted": 624950.0, "residual": -346617.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 1200000.0, "predicted": 422755.0, "residual": 777245.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 379648.0, "residual": 47665.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 520000.0, "predicted": 438944.0, "residual": 81056.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 385000.0, "predicted": 537189.0, "residual": -152189.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 386435.0, "residual": 40877.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 600000.0, "predicted": 487503.0, "residual": 112497.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 180000.0, "predicted": 411946.0, "residual": -231946.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 700441.0, "predicted": 484298.0, "residual": 216143.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1700000.0, "predicted": 728912.0, "residual": 971088.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 678000.0, "predicted": 645919.0, "residual": 32081.0}, {"area": "D15", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 504449.0, "residual": -77136.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 339000.0, "predicted": 447547.0, "residual": -108547.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 411500.0, "predicted": 380046.0, "residual": 31454.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 335000.0, "predicted": 770477.0, "residual": -435477.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 387000.0, "predicted": 378377.0, "residual": 8623.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 411946.0, "residual": -121946.0}]}}, K = D.kpis, FE = D.fixed_effects, RD = D.residual_diagnosis;
+const D = {"kpis": {"total_dublin_sales": 259102, "ml_rows": 218780, "match_rate_pct": 89.1, "latest_year": 2026, "latest_median_eur": 475721.0, "dublin_rent_2025_eur": 2158.8, "best_model": "XGBoost (HPM09-Detrended)", "best_holdout_mae": 186904.0, "best_holdout_r2": 0.2615, "raw_xgb_holdout_mae": 188184.0, "raw_xgb_holdout_r2": 0.2357, "detrended_xgb_holdout_mae": 186904.0, "detrended_xgb_holdout_r2": 0.2615, "top_area_label": "A94 (\u20ac815k)", "transit_premium_eur": 85000.0, "fe_controlled_2_5km_eur": 23637.0, "fe_controlled_pct_per_km": -1.28, "luas_stops": 128, "rail_stops": 58}, "annual": [{"sale_year": 2010, "sales_count": 6587, "median_price_eur": 272000.0, "mean_price_eur": 331906.0}, {"sale_year": 2011, "sales_count": 5545, "median_price_eur": 245000.0, "mean_price_eur": 311379.0}, {"sale_year": 2012, "sales_count": 8265, "median_price_eur": 215000.0, "mean_price_eur": 284148.0}, {"sale_year": 2013, "sales_count": 9579, "median_price_eur": 234500.0, "mean_price_eur": 308597.0}, {"sale_year": 2014, "sales_count": 13684, "median_price_eur": 258000.0, "mean_price_eur": 332529.0}, {"sale_year": 2015, "sales_count": 14685, "median_price_eur": 275000.0, "mean_price_eur": 345835.0}, {"sale_year": 2016, "sales_count": 15139, "median_price_eur": 300000.0, "mean_price_eur": 380799.0}, {"sale_year": 2017, "sales_count": 17044, "median_price_eur": 327000.0, "mean_price_eur": 409490.0}, {"sale_year": 2018, "sales_count": 17671, "median_price_eur": 343612.0, "mean_price_eur": 425404.0}, {"sale_year": 2019, "sales_count": 17350, "median_price_eur": 345000.0, "mean_price_eur": 423256.0}, {"sale_year": 2020, "sales_count": 14052, "median_price_eur": 360000.0, "mean_price_eur": 433706.0}, {"sale_year": 2021, "sales_count": 16368, "median_price_eur": 380000.0, "mean_price_eur": 474170.0}, {"sale_year": 2022, "sales_count": 17550, "median_price_eur": 405000.0, "mean_price_eur": 503757.0}, {"sale_year": 2023, "sales_count": 17911, "median_price_eur": 418502.0, "mean_price_eur": 509138.0}, {"sale_year": 2024, "sales_count": 17976, "median_price_eur": 445000.0, "mean_price_eur": 543933.0}, {"sale_year": 2025, "sales_count": 18337, "median_price_eur": 472500.0, "mean_price_eur": 568781.0}, {"sale_year": 2026, "sales_count": 17522, "median_price_eur": 475721.0, "mean_price_eur": 582369.0}], "areas": [{"area_key": 1, "area_code": "A94", "area_name": "Blackrock / Monkstown / Stillorgan", "lat": 53.2967, "lon": -6.1782, "dist_city_centre_km": 7.78, "nearest_luas_km": 2.75, "nearest_rail_km": 0.67, "nearest_transit_km": 0.67, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1329, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1284, "median_price_eur": 815388.5, "mean_price_eur": 904584.0703271028, "new_build_share_pct": 7.2, "est_gross_yield_pct": 3.18}, {"area_key": 8, "area_code": "D06", "area_name": "Dublin 6 (Ranelagh / Rathmines)", "lat": 53.321, "lon": -6.265, "dist_city_centre_km": 2.95, "nearest_luas_km": 0.68, "nearest_rail_km": 2.72, "nearest_transit_km": 0.68, "transit_stops_2_5km": 18, "daily_transit_trips_2_5km": 9801, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 910, "median_price_eur": 773000.0, "mean_price_eur": 974583.1312307692, "new_build_share_pct": 1.2, "est_gross_yield_pct": 3.35}, {"area_key": 16, "area_code": "D14", "area_name": "Dublin 14 (Dundrum / Rathfarnham)", "lat": 53.2935, "lon": -6.2547, "dist_city_centre_km": 5.99, "nearest_luas_km": 0.64, "nearest_rail_km": 4.18, "nearest_transit_km": 0.64, "transit_stops_2_5km": 10, "daily_transit_trips_2_5km": 5446, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1089, "median_price_eur": 737000.0, "mean_price_eur": 803296.8687695133, "new_build_share_pct": 7.5, "est_gross_yield_pct": 3.52}, {"area_key": 24, "area_code": "D6W", "area_name": "Dublin 6W (Terenure / Templeogue)", "lat": 53.3068, "lon": -6.298, "dist_city_centre_km": 5.19, "nearest_luas_km": 3.09, "nearest_rail_km": 4.41, "nearest_transit_km": 3.09, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 578, "median_price_eur": 719000.0, "mean_price_eur": 794455.4387716263, "new_build_share_pct": 0.5, "est_gross_yield_pct": 3.6}, {"area_key": 6, "area_code": "D04", "area_name": "Dublin 4 (Ballsbridge / Donnybrook)", "lat": 53.3296, "lon": -6.2292, "dist_city_centre_km": 2.8, "nearest_luas_km": 1.83, "nearest_rail_km": 0.49, "nearest_transit_km": 0.49, "transit_stops_2_5km": 26, "daily_transit_trips_2_5km": 12285, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1503, "median_price_eur": 685000.0, "mean_price_eur": 863272.5087558217, "new_build_share_pct": 11.7, "est_gross_yield_pct": 3.78}, {"area_key": 2, "area_code": "A96", "area_name": "D\u00fan Laoghaire / Dalkey / Killiney", "lat": 53.2792, "lon": -6.1288, "dist_city_centre_km": 11.5, "nearest_luas_km": 3.62, "nearest_rail_km": 0.45, "nearest_transit_km": 0.45, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1674, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1534, "median_price_eur": 670000.0, "mean_price_eur": 813283.3452672751, "new_build_share_pct": 20.2, "est_gross_yield_pct": 3.87}, {"area_key": 18, "area_code": "D16", "area_name": "Dublin 16 (Ballinteer / Knocklyon)", "lat": 53.2793, "lon": -6.2886, "dist_city_centre_km": 7.81, "nearest_luas_km": 3.23, "nearest_rail_km": 6.9, "nearest_transit_km": 3.23, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 982, "median_price_eur": 641000.0, "mean_price_eur": 668984.2251425663, "new_build_share_pct": 2.2, "est_gross_yield_pct": 4.04}, {"area_key": 27, "area_code": "K36", "area_name": "Malahide / Portmarnock", "lat": 53.4494, "lon": -6.1539, "dist_city_centre_km": 13.32, "nearest_luas_km": 12.3, "nearest_rail_km": 0.21, "nearest_transit_km": 0.21, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 268, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1034, "median_price_eur": 615000.0, "mean_price_eur": 705510.4239748549, "new_build_share_pct": 26.5, "est_gross_yield_pct": 4.21}, {"area_key": 20, "area_code": "D18", "area_name": "Dublin 18 (Sandyford / Leopardstown / Cabinteely)", "lat": 53.2665, "lon": -6.1986, "dist_city_centre_km": 9.84, "nearest_luas_km": 0.53, "nearest_rail_km": 4.24, "nearest_transit_km": 0.53, "transit_stops_2_5km": 17, "daily_transit_trips_2_5km": 6784, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 2093, "median_price_eur": 605000.0, "mean_price_eur": 687731.1894218825, "new_build_share_pct": 28.0, "est_gross_yield_pct": 4.28}, {"area_key": 26, "area_code": "K34", "area_name": "Skerries", "lat": 53.5818, "lon": -6.1103, "dist_city_centre_km": 27.87, "nearest_luas_km": 26.39, "nearest_rail_km": 1.04, "nearest_transit_km": 1.04, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 109, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 256, "median_price_eur": 552500.0, "mean_price_eur": 576259.469140625, "new_build_share_pct": 6.6, "est_gross_yield_pct": 4.69}, {"area_key": 5, "area_code": "D03", "area_name": "Dublin 3 (Clontarf / Drumcondra)", "lat": 53.3646, "lon": -6.2248, "dist_city_centre_km": 2.98, "nearest_luas_km": 1.83, "nearest_rail_km": 0.21, "nearest_transit_km": 0.21, "transit_stops_2_5km": 17, "daily_transit_trips_2_5km": 7181, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1116, "median_price_eur": 523614.5, "mean_price_eur": 628824.6986648745, "new_build_share_pct": 5.4, "est_gross_yield_pct": 4.95}, {"area_key": 15, "area_code": "D13", "area_name": "Dublin 13 (Howth / Sutton / Baldoyle)", "lat": 53.3926, "lon": -6.126, "dist_city_centre_km": 10.17, "nearest_luas_km": 8.43, "nearest_rail_km": 0.67, "nearest_transit_km": 0.67, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1291, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1256, "median_price_eur": 512250.0, "mean_price_eur": 598574.9497850318, "new_build_share_pct": 4.1, "est_gross_yield_pct": 5.06}, {"area_key": 7, "area_code": "D05", "area_name": "Dublin 5 (Raheny / Coolock)", "lat": 53.3849, "lon": -6.1856, "dist_city_centre_km": 6.42, "nearest_luas_km": 4.99, "nearest_rail_km": 0.76, "nearest_transit_km": 0.76, "transit_stops_2_5km": 5, "daily_transit_trips_2_5km": 1718, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1023, "median_price_eur": 505000.0, "mean_price_eur": 546340.6655816226, "new_build_share_pct": 10.6, "est_gross_yield_pct": 5.13}, {"area_key": 11, "area_code": "D09", "area_name": "Dublin 9 (Glasnevin / Santry)", "lat": 53.3842, "lon": -6.2598, "dist_city_centre_km": 4.1, "nearest_luas_km": 2.65, "nearest_rail_km": 2.36, "nearest_transit_km": 2.36, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 224, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1188, "median_price_eur": 494250.0, "mean_price_eur": 540655.5294444445, "new_build_share_pct": 3.5, "est_gross_yield_pct": 5.24}, {"area_key": 14, "area_code": "D12", "area_name": "Dublin 12 (Crumlin / Walkinstown)", "lat": 53.3186, "lon": -6.3204, "dist_city_centre_km": 5.17, "nearest_luas_km": 1.48, "nearest_rail_km": 3.57, "nearest_transit_km": 1.48, "transit_stops_2_5km": 12, "daily_transit_trips_2_5km": 7068, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1201, "median_price_eur": 474950.0, "mean_price_eur": 487742.835970025, "new_build_share_pct": 2.3, "est_gross_yield_pct": 5.45}, {"area_key": 9, "area_code": "D07", "area_name": "Dublin 7 (Smithfield / Stoneybatter)", "lat": 53.3563, "lon": -6.2869, "dist_city_centre_km": 2.1, "nearest_luas_km": 0.63, "nearest_rail_km": 1.18, "nearest_transit_km": 0.63, "transit_stops_2_5km": 44, "daily_transit_trips_2_5km": 21485, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1219, "median_price_eur": 474000.0, "mean_price_eur": 509507.8148646432, "new_build_share_pct": 3.3, "est_gross_yield_pct": 5.47}, {"area_key": 21, "area_code": "D20", "area_name": "Dublin 20 (Chapelizod / Palmerstown)", "lat": 53.3484, "lon": -6.3596, "dist_city_centre_km": 6.67, "nearest_luas_km": 2.64, "nearest_rail_km": 2.04, "nearest_transit_km": 2.04, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 108, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 232, "median_price_eur": 460000.0, "mean_price_eur": 485987.02068965515, "new_build_share_pct": 0.0, "est_gross_yield_pct": 5.63}, {"area_key": 31, "area_code": "K78", "area_name": "Lucan", "lat": 53.3568, "lon": -6.4494, "dist_city_centre_km": 12.67, "nearest_luas_km": 6.91, "nearest_rail_km": 2.63, "nearest_transit_km": 2.63, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1563, "median_price_eur": 453744.49, "mean_price_eur": 474501.6580166347, "new_build_share_pct": 43.1, "est_gross_yield_pct": 5.71}, {"area_key": 4, "area_code": "D02", "area_name": "Dublin 2 (South Inner City)", "lat": 53.3382, "lon": -6.2591, "dist_city_centre_km": 1.01, "nearest_luas_km": 0.17, "nearest_rail_km": 0.92, "nearest_transit_km": 0.17, "transit_stops_2_5km": 61, "daily_transit_trips_2_5km": 30835, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 505, "median_price_eur": 453500.0, "mean_price_eur": 573221.4537821782, "new_build_share_pct": 2.4, "est_gross_yield_pct": 5.71}, {"area_key": 30, "area_code": "K67", "area_name": "Swords / Donabate", "lat": 53.4597, "lon": -6.2181, "dist_city_centre_km": 12.79, "nearest_luas_km": 11.06, "nearest_rail_km": 4.21, "nearest_transit_km": 4.21, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1646, "median_price_eur": 440528.0, "mean_price_eur": 446908.502764277, "new_build_share_pct": 43.1, "est_gross_yield_pct": 5.88}, {"area_key": 28, "area_code": "K45", "area_name": "Lusk", "lat": 53.5262, "lon": -6.1669, "dist_city_centre_km": 20.81, "nearest_luas_km": 19.18, "nearest_rail_km": 1.65, "nearest_transit_km": 1.65, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 108, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 377, "median_price_eur": 440484.58, "mean_price_eur": 440798.2330503979, "new_build_share_pct": 60.7, "est_gross_yield_pct": 5.88}, {"area_key": 29, "area_code": "K56", "area_name": "Rush", "lat": 53.5226, "lon": -6.0913, "dist_city_centre_km": 22.44, "nearest_luas_km": 21.42, "nearest_rail_km": 3.47, "nearest_transit_km": 3.47, "transit_stops_2_5km": 0, "daily_transit_trips_2_5km": 0, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 403, "median_price_eur": 427312.8, "mean_price_eur": 437836.58888337464, "new_build_share_pct": 56.6, "est_gross_yield_pct": 6.06}, {"area_key": 17, "area_code": "D15", "area_name": "Dublin 15 (Blanchardstown / Castleknock)", "lat": 53.3886, "lon": -6.3755, "dist_city_centre_km": 8.99, "nearest_luas_km": 5.47, "nearest_rail_km": 0.83, "nearest_transit_km": 0.83, "transit_stops_2_5km": 3, "daily_transit_trips_2_5km": 528, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 2749, "median_price_eur": 427312.78, "mean_price_eur": 474512.05322299013, "new_build_share_pct": 18.4, "est_gross_yield_pct": 6.06}, {"area_key": 10, "area_code": "D08", "area_name": "Dublin 8 (Portobello / Kilmainham)", "lat": 53.3358, "lon": -6.2932, "dist_city_centre_km": 2.6, "nearest_luas_km": 0.29, "nearest_rail_km": 1.18, "nearest_transit_km": 0.29, "transit_stops_2_5km": 35, "daily_transit_trips_2_5km": 19421, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1436, "median_price_eur": 411000.0, "mean_price_eur": 476543.21625348186, "new_build_share_pct": 0.1, "est_gross_yield_pct": 6.3}, {"area_key": 23, "area_code": "D24", "area_name": "Dublin 24 (Tallaght / Firhouse)", "lat": 53.2859, "lon": -6.3647, "dist_city_centre_km": 9.79, "nearest_luas_km": 0.68, "nearest_rail_km": 5.43, "nearest_transit_km": 0.68, "transit_stops_2_5km": 12, "daily_transit_trips_2_5km": 5946, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1918, "median_price_eur": 400000.0, "mean_price_eur": 411739.7712669447, "new_build_share_pct": 8.1, "est_gross_yield_pct": 6.48}, {"area_key": 22, "area_code": "D22", "area_name": "Dublin 22 (Clondalkin)", "lat": 53.321, "lon": -6.3955, "dist_city_centre_km": 9.52, "nearest_luas_km": 1.76, "nearest_rail_km": 1.55, "nearest_transit_km": 1.55, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1389, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1037, "median_price_eur": 382000.0, "mean_price_eur": 388430.88228543877, "new_build_share_pct": 14.3, "est_gross_yield_pct": 6.78}, {"area_key": 3, "area_code": "D01", "area_name": "Dublin 1 (North Inner City)", "lat": 53.3522, "lon": -6.2564, "dist_city_centre_km": 0.57, "nearest_luas_km": 0.29, "nearest_rail_km": 0.46, "nearest_transit_km": 0.29, "transit_stops_2_5km": 55, "daily_transit_trips_2_5km": 26597, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 640, "median_price_eur": 369000.0, "mean_price_eur": 418654.51678125, "new_build_share_pct": 0.5, "est_gross_yield_pct": 7.02}, {"area_key": 13, "area_code": "D11", "area_name": "Dublin 11 (Finglas)", "lat": 53.3945, "lon": -6.2966, "dist_city_centre_km": 5.81, "nearest_luas_km": 2.47, "nearest_rail_km": 2.43, "nearest_transit_km": 2.43, "transit_stops_2_5km": 4, "daily_transit_trips_2_5km": 1047, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 1025, "median_price_eur": 355000.0, "mean_price_eur": 397973.2472780488, "new_build_share_pct": 1.1, "est_gross_yield_pct": 7.3}, {"area_key": 25, "area_code": "K32", "area_name": "Balbriggan / Balrothery", "lat": 53.6108, "lon": -6.1835, "dist_city_centre_km": 29.72, "nearest_luas_km": 27.58, "nearest_rail_km": 0.14, "nearest_transit_km": 0.14, "transit_stops_2_5km": 1, "daily_transit_trips_2_5km": 109, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 620, "median_price_eur": 350000.0, "mean_price_eur": 351720.34772580647, "new_build_share_pct": 22.6, "est_gross_yield_pct": 7.4}, {"area_key": 19, "area_code": "D17", "area_name": "Dublin 17 (Coolock / Darndale)", "lat": 53.397, "lon": -6.1973, "dist_city_centre_km": 6.88, "nearest_luas_km": 5.81, "nearest_rail_km": 2.08, "nearest_transit_km": 2.08, "transit_stops_2_5km": 2, "daily_transit_trips_2_5km": 662, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 276, "median_price_eur": 335000.0, "mean_price_eur": 368242.1011594203, "new_build_share_pct": 5.1, "est_gross_yield_pct": 7.73}, {"area_key": 12, "area_code": "D10", "area_name": "Dublin 10 (Ballyfermot)", "lat": 53.3436, "lon": -6.3536, "dist_city_centre_km": 6.29, "nearest_luas_km": 2.0, "nearest_rail_km": 1.98, "nearest_transit_km": 1.98, "transit_stops_2_5km": 7, "daily_transit_trips_2_5km": 3642, "avg_monthly_rent_2025_eur": 2158.8, "sales_2025_plus": 280, "median_price_eur": 332250.0, "mean_price_eur": 334265.6964285714, "new_build_share_pct": 0.0, "est_gross_yield_pct": 7.8}], "models": [{"name": "Ridge Regression", "raw_mae": 188739.0, "raw_r2": 0.2551, "raw_bias": 1472.0, "det_mae": 188496.0, "det_r2": 0.2553, "det_bias": -6022.0}, {"name": "Random Forest", "raw_mae": 190539.0, "raw_r2": 0.2183, "raw_bias": -30533.0, "det_mae": 189197.0, "det_r2": 0.248, "det_bias": 7354.0}, {"name": "XGBoost", "raw_mae": 188184.0, "raw_r2": 0.2357, "raw_bias": -26878.0, "det_mae": 186904.0, "det_r2": 0.2615, "det_bias": 9185.0}], "fixed_effects": {"specification": "log(sale_price_eur) ~ nearest_transit_km + C(postcode) + C(sale_year) + is_new_build", "raw_uncontrolled_gap_eur": 85000.0, "all_years_2010_2026": {"log_model": {"n_obs": 145178, "n_postcodes": 21, "n_localities": 87, "r2": 0.3858, "dist_coef": -0.01148, "dist_se": 0.001645, "dist_t": -6.98, "dist_p": 3.017e-12, "is_new_coef": -0.00842, "is_new_se": 0.003442, "is_new_t": -2.45}, "eur_model": {"n_obs": 145178, "n_postcodes": 21, "n_localities": 87, "r2": 0.2781, "dist_coef": -5935.535972, "dist_se": 1044.405427, "dist_t": -5.68, "dist_p": 1.325e-08, "is_new_coef": -22575.945284, "is_new_se": 2184.842735, "is_new_t": -10.33}, "pct_per_km": -1.14}, "recent_2024_plus": {"log_model": {"n_obs": 28921, "n_postcodes": 21, "n_localities": 87, "r2": 0.2548, "dist_coef": -0.012922, "dist_se": 0.003598, "dist_t": -3.59, "dist_p": 0.0003291, "is_new_coef": -0.019032, "is_new_se": 0.007432, "is_new_t": -2.56}, "eur_model": {"n_obs": 28921, "n_postcodes": 21, "n_localities": 87, "r2": 0.2178, "dist_coef": -9454.643287, "dist_se": 2842.928311, "dist_t": -3.33, "dist_p": 0.0008832, "is_new_coef": -53444.494028, "is_new_se": 5872.6312, "is_new_t": -9.1}, "median_price_eur": 505000.0, "pct_per_km": -1.28, "eur_per_km": -9455.0, "implied_2_5km_closer_eur": 23637.0, "implied_2_5km_closer_pct": 3.28}}, "shap_top": [{"feature": "lat", "mean_abs_shap": 0.1367}, {"feature": "lon", "mean_abs_shap": 0.1274}, {"feature": "nearest_rail_km", "mean_abs_shap": 0.0319}, {"feature": "sale_year", "mean_abs_shap": 0.0318}, {"feature": "nearest_luas_km", "mean_abs_shap": 0.021}, {"feature": "dist_city_centre_km", "mean_abs_shap": 0.0157}, {"feature": "vat_exclusive", "mean_abs_shap": 0.0153}, {"feature": "has_eircode", "mean_abs_shap": 0.0125}, {"feature": "area_code_D6W", "mean_abs_shap": 0.0124}, {"feature": "sale_month", "mean_abs_shap": 0.0114}, {"feature": "is_new_build", "mean_abs_shap": 0.0096}, {"feature": "area_code_D24", "mean_abs_shap": 0.0088}], "residual_diagnosis": {"holdout_period": "2025\u20132026", "n_holdout_sales": 32973, "raw_xgb_mae_eur": 188184.0, "detrended_xgb_mae_eur": 186904.0, "raw_xgb_r2_log": 0.2357, "detrended_xgb_r2_log": 0.2615, "raw_xgb_median_bias_eur": -26878.0, "detrended_xgb_median_bias_eur": 9185.0, "p50_abs_err_eur": 111218.0, "p90_abs_err_eur": 397763.0, "unexplained_log_variance_pct": 73.8, "omitted_ppr_attributes": [{"attribute": "Internal Floor Area (sq.m.)", "impact": "Primary driver of within-postcode dispersion (e.g. a 55 sq.m. 1-bed apartment vs a 180 sq.m. 4-bed period house in D04 share identical postcode/transit features)."}, {"attribute": "BER Energy Rating (A1\u2013G)", "impact": "SEAI/CSO studies show A/B-rated Dublin homes command a material green premium over E\u2013G rated stock, unrecorded in PSRA PPR."}, {"attribute": "Property Condition & Turnkey Renovations", "impact": "Derelict/probate sales vs architect-renovated turnkey homes create large negative/positive residuals within the same street."}, {"attribute": "Property Sub-Type & Bedroom Count", "impact": "PPR distinguishes only New vs Second-Hand Dwelling; apartments, terraces, semi-detached, and detached homes are pooled together."}], "highest_dispersion_areas": [{"area_code": "D06", "sales": 910, "median_actual": 773000.0, "median_pred": 781822.0, "mae": 466599.0, "median_residual": -3642.0}, {"area_code": "D04", "sales": 1503, "median_actual": 685000.0, "median_pred": 757173.0, "mae": 384743.0, "median_residual": -90746.0}, {"area_code": "A94", "sales": 1284, "median_actual": 815388.0, "median_pred": 791116.0, "mae": 335215.0, "median_residual": 38211.0}, {"area_code": "A96", "sales": 1534, "median_actual": 670000.0, "median_pred": 779426.0, "mae": 325444.0, "median_residual": -53938.0}, {"area_code": "D14", "sales": 1089, "median_actual": 737000.0, "median_pred": 735100.0, "mae": 257716.0, "median_residual": 10936.0}, {"area_code": "D18", "sales": 2093, "median_actual": 605000.0, "median_pred": 624950.0, "mae": 256928.0, "median_residual": -44551.0}, {"area_code": "K36", "sales": 1034, "median_actual": 615000.0, "median_pred": 669330.0, "mae": 252851.0, "median_residual": -48986.0}, {"area_code": "D6W", "sales": 578, "median_actual": 719000.0, "median_pred": 722158.0, "mae": 252226.0, "median_residual": 8374.0}], "scatter_sample": [{"area": "A94", "year": 2025, "is_new": 0, "actual": 900000.0, "predicted": 791116.0, "residual": 108884.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 263582.0, "residual": 26418.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 420000.0, "predicted": 362249.0, "residual": 57751.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 425000.0, "predicted": 499897.0, "residual": -74897.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 637000.0, "predicted": 392820.0, "residual": 244180.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 451185.0, "residual": -1185.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 425000.0, "predicted": 562388.0, "residual": -137388.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 1335000.0, "predicted": 654389.0, "residual": 680611.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 440367.0, "predicted": 683188.0, "residual": -242821.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 427170.0, "residual": -107170.0}, {"area": "D05", "year": 2025, "is_new": 1, "actual": 521412.0, "predicted": 542576.0, "residual": -21164.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 460000.0, "predicted": 426705.0, "residual": 33295.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 1475000.0, "predicted": 628769.0, "residual": 846231.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 329830.0, "residual": 15170.0}, {"area": "K67", "year": 2025, "is_new": 1, "actual": 462555.0, "predicted": 475022.0, "residual": -12467.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 458441.0, "residual": 76559.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488345.0, "residual": -47816.0}, {"area": "K36", "year": 2026, "is_new": 1, "actual": 405286.0, "predicted": 681872.0, "residual": -276586.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 813694.0, "residual": -453694.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 1755000.0, "predicted": 797988.0, "residual": 957012.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 785000.0, "predicted": 549501.0, "residual": 235499.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 488345.0, "residual": -61032.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 590000.0, "predicted": 798480.0, "residual": -208480.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 684646.0, "residual": -374646.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 638065.0, "residual": -88065.0}, {"area": "K32", "year": 2026, "is_new": 0, "actual": 318000.0, "predicted": 321395.0, "residual": -3395.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 820000.0, "predicted": 430881.0, "residual": 389119.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 786000.0, "predicted": 431658.0, "residual": 354342.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 383000.0, "predicted": 339445.0, "residual": 43555.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 450000.0, "predicted": 426705.0, "residual": 23295.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 762000.0, "predicted": 588063.0, "residual": 173937.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 525000.0, "predicted": 539112.0, "residual": -14112.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 567500.0, "predicted": 531042.0, "residual": 36458.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 1130000.0, "predicted": 410563.0, "residual": 719437.0}, {"area": "D05", "year": 2026, "is_new": 0, "actual": 220000.0, "predicted": 536158.0, "residual": -316158.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 292000.0, "predicted": 378710.0, "residual": -86710.0}, {"area": "K45", "year": 2025, "is_new": 0, "actual": 390000.0, "predicted": 398320.0, "residual": -8320.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 810000.0, "predicted": 796231.0, "residual": 13769.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 510000.0, "predicted": 410563.0, "residual": 99437.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 805000.0, "predicted": 424139.0, "residual": 380861.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 1253155.0, "predicted": 745319.0, "residual": 507836.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 452000.0, "predicted": 360555.0, "residual": 91445.0}, {"area": "K32", "year": 2025, "is_new": 1, "actual": 352400.0, "predicted": 345167.0, "residual": 7233.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488613.0, "residual": -48084.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440528.0, "predicted": 481599.0, "residual": -41071.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 661709.0, "residual": -126709.0}, {"area": "K36", "year": 2025, "is_new": 1, "actual": 779736.0, "predicted": 662442.0, "residual": 117294.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 545000.0, "predicted": 642365.0, "residual": -97365.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 414000.0, "predicted": 504028.0, "residual": -90028.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 304000.0, "predicted": 365756.0, "residual": -61756.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 650000.0, "predicted": 551211.0, "residual": 98789.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 466000.0, "predicted": 811840.0, "residual": -345840.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 370000.0, "predicted": 474970.0, "residual": -104970.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 480176.0, "predicted": 461218.0, "residual": 18959.0}, {"area": "D22", "year": 2026, "is_new": 1, "actual": 436123.0, "predicted": 428733.0, "residual": 7391.0}, {"area": "K56", "year": 2026, "is_new": 0, "actual": 285000.0, "predicted": 424864.0, "residual": -139864.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 416000.0, "predicted": 776165.0, "residual": -360165.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 555000.0, "predicted": 612084.0, "residual": -57084.0}, {"area": "D10", "year": 2026, "is_new": 0, "actual": 275000.0, "predicted": 334856.0, "residual": -59856.0}, {"area": "D14", "year": 2026, "is_new": 1, "actual": 1123348.0, "predicted": 735046.0, "residual": 388302.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 480000.0, "predicted": 711829.0, "residual": -231829.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 660000.0, "predicted": 412393.0, "residual": 247607.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 412540.0, "residual": -77540.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 381585.0, "residual": -71585.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 401000.0, "predicted": 433461.0, "residual": -32461.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 1055000.0, "predicted": 567776.0, "residual": 487224.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 303000.0, "predicted": 309096.0, "residual": -6096.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 575000.0, "predicted": 821896.0, "residual": -246896.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 531000.0, "predicted": 395021.0, "residual": 135979.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 524564.0, "residual": -224564.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 486500.0, "predicted": 434854.0, "residual": 51646.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 320000.0, "predicted": 382076.0, "residual": -62076.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 355234.0, "predicted": 368197.0, "residual": -12963.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 371912.0, "residual": 303088.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 605000.0, "predicted": 540848.0, "residual": 64152.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 495000.0, "predicted": 504169.0, "residual": -9169.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 2870000.0, "predicted": 773167.0, "residual": 2096833.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 255000.0, "predicted": 412503.0, "residual": -157503.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 1330000.0, "predicted": 425179.0, "residual": 904821.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 585000.0, "predicted": 688937.0, "residual": -103937.0}, {"area": "D22", "year": 2025, "is_new": 1, "actual": 405285.0, "predicted": 416318.0, "residual": -11033.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 705000.0, "predicted": 633460.0, "residual": 71540.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 840000.0, "predicted": 787466.0, "residual": 52534.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 466960.0, "predicted": 488345.0, "residual": -21385.0}, {"area": "D13", "year": 2026, "is_new": 1, "actual": 837004.0, "predicted": 732815.0, "residual": 104189.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 383000.0, "predicted": 551084.0, "residual": -168084.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 400000.0, "predicted": 554119.0, "residual": -154119.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 651000.0, "predicted": 518448.0, "residual": 132552.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 316000.0, "predicted": 430032.0, "residual": -114032.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 840000.0, "predicted": 695905.0, "residual": 144095.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 220000.0, "predicted": 430881.0, "residual": -210881.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1485000.0, "predicted": 759457.0, "residual": 725543.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 375000.0, "predicted": 492273.0, "residual": -117273.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 1285000.0, "predicted": 574094.0, "residual": 710906.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 410000.0, "predicted": 340452.0, "residual": 69548.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 660792.0, "predicted": 692677.0, "residual": -31885.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 685000.0, "predicted": 784936.0, "residual": -99936.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 525000.0, "predicted": 447547.0, "residual": 77453.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 970000.0, "predicted": 719575.0, "residual": 250425.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 365000.0, "predicted": 551826.0, "residual": -186826.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 605000.0, "predicted": 543834.0, "residual": 61166.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 317420.0, "residual": 27580.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 596280.0, "residual": -56280.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 1260000.0, "predicted": 771626.0, "residual": 488374.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 468000.0, "predicted": 427500.0, "residual": 40500.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 726872.0, "predicted": 678807.0, "residual": 48065.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 290000.0, "predicted": 360045.0, "residual": -70045.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 305000.0, "predicted": 383503.0, "residual": -78503.0}, {"area": "D10", "year": 2026, "is_new": 0, "actual": 291000.0, "predicted": 322260.0, "residual": -31260.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 273128.0, "predicted": 458825.0, "residual": -185697.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 410000.0, "predicted": 354081.0, "residual": 55919.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 537444.0, "predicted": 689889.0, "residual": -152445.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 916000.0, "predicted": 797988.0, "residual": 118012.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 811372.0, "residual": -441372.0}, {"area": "A96", "year": 2025, "is_new": 1, "actual": 519823.0, "predicted": 536845.0, "residual": -17022.0}, {"area": "D15", "year": 2026, "is_new": 1, "actual": 502203.0, "predicted": 498633.0, "residual": 3570.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 568000.0, "predicted": 765695.0, "residual": -197695.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 880000.0, "predicted": 430360.0, "residual": 449640.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 625000.0, "predicted": 481407.0, "residual": 143593.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 670000.0, "predicted": 494570.0, "residual": 175430.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 815000.0, "predicted": 464279.0, "residual": 350721.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 1295000.0, "predicted": 427500.0, "residual": 867500.0}, {"area": "K78", "year": 2026, "is_new": 1, "actual": 412844.0, "predicted": 477484.0, "residual": -64640.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 680000.0, "predicted": 695905.0, "residual": -15905.0}, {"area": "D05", "year": 2025, "is_new": 1, "actual": 432854.0, "predicted": 542576.0, "residual": -109722.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 860000.0, "predicted": 753243.0, "residual": 106757.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 493000.0, "predicted": 441340.0, "residual": 51660.0}, {"area": "K34", "year": 2026, "is_new": 0, "actual": 640000.0, "predicted": 527756.0, "residual": 112244.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 330000.0, "predicted": 363856.0, "residual": -33856.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 427500.0, "predicted": 412503.0, "residual": 14997.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 360000.0, "predicted": 410563.0, "residual": -50563.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 330653.0, "predicted": 439803.0, "residual": -109150.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 845000.0, "predicted": 608158.0, "residual": 236842.0}, {"area": "D6W", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 683934.0, "residual": -8934.0}, {"area": "K67", "year": 2026, "is_new": 0, "actual": 465000.0, "predicted": 418288.0, "residual": 46712.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 515000.0, "predicted": 468277.0, "residual": 46723.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 475771.0, "predicted": 486634.0, "residual": -10863.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 555000.0, "predicted": 537189.0, "residual": 17811.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 410000.0, "predicted": 396762.0, "residual": 13238.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 431718.0, "predicted": 445950.0, "residual": -14232.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 418502.0, "predicted": 386501.0, "residual": 32001.0}, {"area": "K67", "year": 2025, "is_new": 1, "actual": 440529.0, "predicted": 475022.0, "residual": -34493.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 297000.0, "predicted": 525516.0, "residual": -228516.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 808983.0, "residual": -498983.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 605519.0, "residual": -285519.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 700000.0, "predicted": 688937.0, "residual": 11063.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 786020.0, "residual": -416020.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 295000.0, "predicted": 355793.0, "residual": -60793.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 420000.0, "predicted": 736131.0, "residual": -316131.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 356000.0, "predicted": 661709.0, "residual": -305709.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 930000.0, "predicted": 623273.0, "residual": 306727.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 765000.0, "predicted": 791116.0, "residual": -26116.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 471500.0, "predicted": 480525.0, "residual": -9025.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 345000.0, "predicted": 771626.0, "residual": -426626.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 510000.0, "predicted": 813694.0, "residual": -303694.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 1650000.0, "predicted": 770477.0, "residual": 879523.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 225000.0, "predicted": 442966.0, "residual": -217966.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 675000.0, "predicted": 439919.0, "residual": 235081.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 850000.0, "predicted": 609664.0, "residual": 240336.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 475000.0, "predicted": 494742.0, "residual": -19742.0}, {"area": "D02", "year": 2025, "is_new": 0, "actual": 990000.0, "predicted": 540848.0, "residual": 449152.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 465000.0, "predicted": 818867.0, "residual": -353867.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 260000.0, "predicted": 354081.0, "residual": -94081.0}, {"area": "D14", "year": 2025, "is_new": 1, "actual": 1013216.0, "predicted": 678807.0, "residual": 334409.0}, {"area": "D10", "year": 2025, "is_new": 0, "actual": 386000.0, "predicted": 317420.0, "residual": 68580.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 771000.0, "predicted": 583559.0, "residual": 187441.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 490000.0, "predicted": 474970.0, "residual": 15030.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 647000.0, "predicted": 508952.0, "residual": 138048.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 940000.0, "predicted": 765695.0, "residual": 174305.0}, {"area": "K67", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 420939.0, "residual": -60939.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 823788.0, "predicted": 677861.0, "residual": 145927.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 418502.0, "predicted": 450842.0, "residual": -32340.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 336500.0, "predicted": 654389.0, "residual": -317889.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 440528.0, "predicted": 456147.0, "residual": -15619.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 412540.0, "residual": -77540.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 375000.0, "predicted": 438944.0, "residual": -63944.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 665198.0, "predicted": 663890.0, "residual": 1308.0}, {"area": "D06", "year": 2025, "is_new": 0, "actual": 345000.0, "predicted": 768680.0, "residual": -423680.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 623047.0, "residual": -73047.0}, {"area": "A96", "year": 2025, "is_new": 1, "actual": 572687.0, "predicted": 536845.0, "residual": 35842.0}, {"area": "A94", "year": 2026, "is_new": 1, "actual": 683486.0, "predicted": 805128.0, "residual": -121642.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 500000.0, "predicted": 796231.0, "residual": -296231.0}, {"area": "K56", "year": 2025, "is_new": 1, "actual": 427300.0, "predicted": 405170.0, "residual": 22130.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 834790.0, "residual": -294790.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 387665.0, "predicted": 456147.0, "residual": -68481.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 736746.0, "residual": -201746.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 920000.0, "predicted": 817283.0, "residual": 102717.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 476000.0, "predicted": 503514.0, "residual": -27514.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 296053.0, "predicted": 650438.0, "residual": -354385.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 753000.0, "predicted": 489746.0, "residual": 263254.0}, {"area": "D18", "year": 2025, "is_new": 1, "actual": 630000.0, "predicted": 705562.0, "residual": -75562.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 499448.0, "residual": -199448.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 485000.0, "predicted": 633460.0, "residual": -148460.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 304000.0, "predicted": 382076.0, "residual": -78076.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 615000.0, "predicted": 577515.0, "residual": 37485.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 440000.0, "predicted": 433461.0, "residual": 6539.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 480000.0, "predicted": 530517.0, "residual": -50517.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 460000.0, "predicted": 601046.0, "residual": -141046.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 335000.0, "predicted": 736131.0, "residual": -401131.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 530000.0, "predicted": 469842.0, "residual": 60158.0}, {"area": "D04", "year": 2025, "is_new": 0, "actual": 592000.0, "predicted": 751461.0, "residual": -159461.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 753877.0, "predicted": 699845.0, "residual": 54032.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 237000.0, "predicted": 442966.0, "residual": -205966.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 414097.0, "predicted": 399697.0, "residual": 14400.0}, {"area": "D03", "year": 2026, "is_new": 0, "actual": 435000.0, "predicted": 536114.0, "residual": -101114.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 470000.0, "predicted": 395021.0, "residual": 74979.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 370000.0, "predicted": 337468.0, "residual": 32532.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 200000.0, "predicted": 382394.0, "residual": -182394.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 380000.0, "predicted": 481262.0, "residual": -101262.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1425000.0, "predicted": 744547.0, "residual": 680453.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 1150000.0, "predicted": 667286.0, "residual": 482714.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 682000.0, "predicted": 630559.0, "residual": 51441.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 550000.0, "predicted": 362249.0, "residual": 187751.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 691000.0, "predicted": 715787.0, "residual": -24787.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 725000.0, "predicted": 449316.0, "residual": 275684.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 850000.0, "predicted": 399380.0, "residual": 450620.0}, {"area": "D01", "year": 2026, "is_new": 0, "actual": 498000.0, "predicted": 373452.0, "residual": 124548.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 603524.0, "predicted": 713724.0, "residual": -110200.0}, {"area": "D16", "year": 2026, "is_new": 1, "actual": 440528.0, "predicted": 722164.0, "residual": -281636.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 710000.0, "predicted": 776165.0, "residual": -66165.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 462000.0, "predicted": 753243.0, "residual": -291243.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 530000.0, "predicted": 499495.0, "residual": 30505.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 558000.0, "predicted": 472818.0, "residual": 85182.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 935000.0, "predicted": 438944.0, "residual": 496056.0}, {"area": "D14", "year": 2025, "is_new": 0, "actual": 490000.0, "predicted": 736746.0, "residual": -246746.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 488345.0, "residual": -47816.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 1150000.0, "predicted": 826590.0, "residual": 323410.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 634361.0, "predicted": 475852.0, "residual": 158510.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 615000.0, "predicted": 488863.0, "residual": 126137.0}, {"area": "D05", "year": 2026, "is_new": 0, "actual": 565000.0, "predicted": 522557.0, "residual": 42443.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 535000.0, "predicted": 461135.0, "residual": 73865.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 725000.0, "predicted": 421849.0, "residual": 303151.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 440529.0, "predicted": 486260.0, "residual": -45731.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 356000.0, "predicted": 426705.0, "residual": -70705.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 412000.0, "predicted": 563891.0, "residual": -151891.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 300000.0, "predicted": 782428.0, "residual": -482428.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 416000.0, "predicted": 421849.0, "residual": -5849.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 300000.0, "predicted": 398984.0, "residual": -98984.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 735000.0, "predicted": 549515.0, "residual": 185485.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 430000.0, "predicted": 555061.0, "residual": -125061.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 373163.0, "residual": 76837.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 770000.0, "predicted": 503054.0, "residual": 266946.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 210000.0, "predicted": 383503.0, "residual": -173503.0}, {"area": "D09", "year": 2025, "is_new": 0, "actual": 505000.0, "predicted": 463678.0, "residual": 41322.0}, {"area": "D13", "year": 2025, "is_new": 0, "actual": 280555.0, "predicted": 564096.0, "residual": -283541.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 260000.0, "predicted": 355793.0, "residual": -95793.0}, {"area": "K45", "year": 2026, "is_new": 0, "actual": 353000.0, "predicted": 427193.0, "residual": -74193.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 520000.0, "predicted": 401170.0, "residual": 118830.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 466000.0, "predicted": 504169.0, "residual": -38169.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 385000.0, "predicted": 443800.0, "residual": -58800.0}, {"area": "D05", "year": 2025, "is_new": 0, "actual": 488000.0, "predicted": 530517.0, "residual": -42517.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 360000.0, "predicted": 442642.0, "residual": -82642.0}, {"area": "K32", "year": 2025, "is_new": 0, "actual": 355000.0, "predicted": 314779.0, "residual": 40221.0}, {"area": "D02", "year": 2026, "is_new": 0, "actual": 700000.0, "predicted": 528201.0, "residual": 171799.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 480000.0, "predicted": 481982.0, "residual": -1982.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 235000.0, "predicted": 342293.0, "residual": -107293.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 750000.0, "predicted": 639917.0, "residual": 110083.0}, {"area": "D22", "year": 2026, "is_new": 0, "actual": 330000.0, "predicted": 356018.0, "residual": -26018.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 499448.0, "residual": 40552.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 273127.0, "predicted": 470909.0, "residual": -197782.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 409692.0, "predicted": 463271.0, "residual": -53580.0}, {"area": "D01", "year": 2025, "is_new": 0, "actual": 230000.0, "predicted": 306580.0, "residual": -76580.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 470000.0, "predicted": 419872.0, "residual": 50128.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 361233.0, "predicted": 498170.0, "residual": -136937.0}, {"area": "D06", "year": 2026, "is_new": 0, "actual": 1910000.0, "predicted": 807823.0, "residual": 1102177.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 628734.0, "residual": -93734.0}, {"area": "D18", "year": 2026, "is_new": 1, "actual": 422907.0, "predicted": 674292.0, "residual": -251385.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 720000.0, "predicted": 468277.0, "residual": 251723.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 355000.0, "predicted": 396762.0, "residual": -41762.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 481000.0, "predicted": 605519.0, "residual": -124519.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 350000.0, "predicted": 398984.0, "residual": -48984.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 2160000.0, "predicted": 442642.0, "residual": 1717358.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 590000.0, "predicted": 744862.0, "residual": -154862.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 392000.0, "predicted": 447547.0, "residual": -55547.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 365000.0, "predicted": 441340.0, "residual": -76340.0}, {"area": "K78", "year": 2026, "is_new": 1, "actual": 440529.0, "predicted": 487147.0, "residual": -46619.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 371000.0, "predicted": 416119.0, "residual": -45119.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 491000.0, "predicted": 462442.0, "residual": 28558.0}, {"area": "K32", "year": 2025, "is_new": 0, "actual": 253000.0, "predicted": 328933.0, "residual": -75933.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 760000.0, "predicted": 622104.0, "residual": 137896.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 655000.0, "predicted": 422499.0, "residual": 232501.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 690000.0, "predicted": 726064.0, "residual": -36064.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 475000.0, "predicted": 853562.0, "residual": -378562.0}, {"area": "D22", "year": 2025, "is_new": 0, "actual": 343000.0, "predicted": 350354.0, "residual": -7354.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 321000.0, "predicted": 664869.0, "residual": -343869.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 671000.0, "predicted": 422755.0, "residual": 248245.0}, {"area": "D16", "year": 2026, "is_new": 0, "actual": 1030000.0, "predicted": 648555.0, "residual": 381445.0}, {"area": "D14", "year": 2026, "is_new": 0, "actual": 1075000.0, "predicted": 772722.0, "residual": 302278.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 578000.0, "predicted": 667286.0, "residual": -89286.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 600000.0, "predicted": 378387.0, "residual": 221613.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 430000.0, "predicted": 643940.0, "residual": -213940.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 1065000.0, "predicted": 650438.0, "residual": 414562.0}, {"area": "A94", "year": 2026, "is_new": 0, "actual": 1550000.0, "predicted": 786020.0, "residual": 763980.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 592500.0, "predicted": 782428.0, "residual": -189928.0}, {"area": "D12", "year": 2026, "is_new": 0, "actual": 525000.0, "predicted": 462412.0, "residual": 62588.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 795000.0, "predicted": 510036.0, "residual": 284964.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 436123.0, "predicted": 425881.0, "residual": 10242.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 336000.0, "predicted": 378387.0, "residual": -42387.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 2250000.0, "predicted": 761373.0, "residual": 1488627.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1225000.0, "predicted": 784497.0, "residual": 440503.0}, {"area": "K45", "year": 2026, "is_new": 1, "actual": 436123.0, "predicted": 452719.0, "residual": -16595.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 320000.0, "predicted": 349501.0, "residual": -29501.0}, {"area": "A94", "year": 2025, "is_new": 0, "actual": 460000.0, "predicted": 723659.0, "residual": -263659.0}, {"area": "K34", "year": 2026, "is_new": 0, "actual": 760000.0, "predicted": 527756.0, "residual": 232244.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 591000.0, "predicted": 440896.0, "residual": 150104.0}, {"area": "K36", "year": 2025, "is_new": 0, "actual": 630000.0, "predicted": 639917.0, "residual": -9917.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 395000.0, "predicted": 440394.0, "residual": -45394.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 487000.0, "predicted": 373947.0, "residual": 113053.0}, {"area": "K45", "year": 2025, "is_new": 1, "actual": 436123.0, "predicted": 428250.0, "residual": 7873.0}, {"area": "K45", "year": 2026, "is_new": 0, "actual": 445000.0, "predicted": 429969.0, "residual": 15031.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 495000.0, "predicted": 444291.0, "residual": 50709.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 535000.0, "predicted": 643940.0, "residual": -108940.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 531000.0, "predicted": 744547.0, "residual": -213547.0}, {"area": "K78", "year": 2025, "is_new": 1, "actual": 440528.0, "predicted": 450415.0, "residual": -9887.0}, {"area": "D13", "year": 2026, "is_new": 0, "actual": 540000.0, "predicted": 565197.0, "residual": -25197.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 645000.0, "predicted": 630559.0, "residual": 14441.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 520000.0, "predicted": 387693.0, "residual": 132307.0}, {"area": "K36", "year": 2026, "is_new": 0, "actual": 570000.0, "predicted": 692919.0, "residual": -122919.0}, {"area": "D07", "year": 2025, "is_new": 0, "actual": 521000.0, "predicted": 468277.0, "residual": 52723.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 411946.0, "residual": -121946.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 1358679.0, "predicted": 448117.0, "residual": 910562.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 385239.0, "predicted": 628769.0, "residual": -243530.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1280000.0, "predicted": 762819.0, "residual": 517181.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 500000.0, "predicted": 453749.0, "residual": 46251.0}, {"area": "K67", "year": 2025, "is_new": 0, "actual": 220000.0, "predicted": 412540.0, "residual": -192540.0}, {"area": "D6W", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 753906.0, "residual": -383906.0}, {"area": "D15", "year": 2025, "is_new": 1, "actual": 352422.0, "predicted": 467964.0, "residual": -115542.0}, {"area": "D18", "year": 2025, "is_new": 0, "actual": 386000.0, "predicted": 599757.0, "residual": -213757.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 450000.0, "predicted": 784497.0, "residual": -334497.0}, {"area": "A94", "year": 2026, "is_new": 1, "actual": 660793.0, "predicted": 738440.0, "residual": -77647.0}, {"area": "D07", "year": 2026, "is_new": 1, "actual": 438767.0, "predicted": 717573.0, "residual": -278807.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 305000.0, "predicted": 382076.0, "residual": -77076.0}, {"area": "K78", "year": 2026, "is_new": 0, "actual": 394000.0, "predicted": 469648.0, "residual": -75648.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 900000.0, "predicted": 557363.0, "residual": 342637.0}, {"area": "A96", "year": 2025, "is_new": 0, "actual": 150000.0, "predicted": 750919.0, "residual": -600919.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 370000.0, "predicted": 421833.0, "residual": -51833.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 440000.0, "predicted": 470645.0, "residual": -30645.0}, {"area": "D11", "year": 2025, "is_new": 0, "actual": 500000.0, "predicted": 348565.0, "residual": 151435.0}, {"area": "D15", "year": 2026, "is_new": 0, "actual": 620000.0, "predicted": 444291.0, "residual": 175709.0}, {"area": "D24", "year": 2026, "is_new": 0, "actual": 310000.0, "predicted": 387693.0, "residual": -77693.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 455000.0, "predicted": 654389.0, "residual": -199389.0}, {"area": "D09", "year": 2026, "is_new": 0, "actual": 118000.0, "predicted": 485092.0, "residual": -367092.0}, {"area": "K78", "year": 2025, "is_new": 0, "actual": 425000.0, "predicted": 461135.0, "residual": -36135.0}, {"area": "D18", "year": 2026, "is_new": 0, "actual": 278333.0, "predicted": 624950.0, "residual": -346617.0}, {"area": "D08", "year": 2025, "is_new": 0, "actual": 1200000.0, "predicted": 422755.0, "residual": 777245.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 379648.0, "residual": 47665.0}, {"area": "D08", "year": 2026, "is_new": 0, "actual": 520000.0, "predicted": 438944.0, "residual": 81056.0}, {"area": "D03", "year": 2025, "is_new": 0, "actual": 385000.0, "predicted": 537189.0, "residual": -152189.0}, {"area": "K32", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 386435.0, "residual": 40877.0}, {"area": "D07", "year": 2026, "is_new": 0, "actual": 600000.0, "predicted": 487503.0, "residual": 112497.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 180000.0, "predicted": 411946.0, "residual": -231946.0}, {"area": "K67", "year": 2026, "is_new": 1, "actual": 700441.0, "predicted": 484298.0, "residual": 216143.0}, {"area": "D04", "year": 2026, "is_new": 0, "actual": 1700000.0, "predicted": 728912.0, "residual": 971088.0}, {"area": "D16", "year": 2025, "is_new": 0, "actual": 678000.0, "predicted": 645919.0, "residual": 32081.0}, {"area": "D15", "year": 2026, "is_new": 1, "actual": 427313.0, "predicted": 504449.0, "residual": -77136.0}, {"area": "D12", "year": 2025, "is_new": 0, "actual": 339000.0, "predicted": 447547.0, "residual": -108547.0}, {"area": "D24", "year": 2025, "is_new": 0, "actual": 411500.0, "predicted": 380046.0, "residual": 31454.0}, {"area": "A96", "year": 2026, "is_new": 0, "actual": 335000.0, "predicted": 770477.0, "residual": -435477.0}, {"area": "D11", "year": 2026, "is_new": 0, "actual": 387000.0, "predicted": 378377.0, "residual": 8623.0}, {"area": "D15", "year": 2025, "is_new": 0, "actual": 290000.0, "predicted": 411946.0, "residual": -121946.0}]}};
+const K = D.kpis, FE = D.fixed_effects, RD = D.residual_diagnosis;
 const eur = n => "€" + Math.round(n).toLocaleString("en-IE");
 const signEur = n => (n >= 0 ? "+" : "-") + "€" + Math.abs(Math.round(n)).toLocaleString("en-IE");
 
+// KPI Strip
 document.getElementById("kpis").innerHTML = [
   ["", "Dublin PPR Sales", K.total_dublin_sales.toLocaleString(), `${K.match_rate_pct}% matched to D01–D24/town`],
-  ["teal", `${K.latest_year} Median Price`, eur(K.latest_median_eur), `Highest area: ${K.top_area_label}`],
-  ["teal", "Detrended XGB R²", K.detrended_xgb_holdout_r2.toFixed(3), `vs ${K.raw_xgb_holdout_r2.toFixed(3)} raw (2025+ holdout)`],
-  ["blue", "Detrended XGB MAE", eur(K.detrended_xgb_holdout_mae), `vs ${eur(K.raw_xgb_holdout_mae)} raw holdout`],
-  ["amber", "Raw vs Controlled Gap", signEur(K.transit_premium_eur), `Within-postcode FE (2.5km): ${signEur(K.fe_controlled_2_5km_eur)}`],
-  ["", "Transit Stops Joined", `${K.luas_stops} Luas / ${K.rail_stops} Rail`, `Dublin 2025 rent: ${eur(K.dublin_rent_2025_eur)}/mo`],
-].map(([c,l,v,h])=>`<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="hint">${h}</div></div>`).join("");
-
-document.getElementById("mTbl").innerHTML = `<tr><th>Model</th><th class="num">Raw MAE</th><th class="num">Raw R²</th><th class="num">Detrended MAE</th><th class="num">Detrended R²</th></tr>` +
-  D.models.map(m=>`<tr><td><strong>${m.name}</strong></td><td class="num">${eur(m.raw_mae)}</td><td class="num">${m.raw_r2.toFixed(3)}</td><td class="num"><strong>${eur(m.det_mae)}</strong></td><td class="num"><strong style="color:var(--teal)">${m.det_r2.toFixed(3)}</strong></td></tr>`).join("");
-
-document.getElementById("feBox").innerHTML = `<strong>Within-Postcode Fixed-Effects Hedonic Check (2024+, n=${FE.recent_2024_plus.log_model.n_obs.toLocaleString()}):</strong><br>
-Raw uncontrolled gap (&lt;1.5km vs &gt;4km): <strong>${signEur(FE.raw_uncontrolled_gap_eur)}</strong> &rarr; Controlling for postcode &amp; year FE across ${FE.recent_2024_plus.log_model.n_localities} Dublin suburbs: <strong>${FE.recent_2024_plus.pct_per_km.toFixed(2)}%/km</strong> (${signEur(FE.recent_2024_plus.implied_2_5km_closer_eur)} per 2.5km closer, t=${FE.recent_2024_plus.log_model.dist_t}).`;
-
-const maxS = Math.max(...D.shap_top.map(s=>s.mean_abs_shap));
-document.getElementById("shapBars").innerHTML = D.shap_top.slice(0,10).map(s=>
-  `<div class="bar"><span class="bl" title="${s.feature}">${s.feature}</span><div class="bt"><div class="bf" style="width:${(100*s.mean_abs_shap/maxS).toFixed(1)}%"></div></div><span class="bv">${s.mean_abs_shap.toFixed(3)}</span></div>`
+  ["cyan", `${K.latest_year} Median Price`, eur(K.latest_median_eur), `Highest area: ${K.top_area_label}`],
+  ["emerald", "Detrended XGB R²", K.detrended_xgb_holdout_r2.toFixed(3), `vs ${K.raw_xgb_holdout_r2.toFixed(3)} raw (2025+ holdout)`],
+  ["cyan", "Detrended XGB MAE", eur(K.detrended_xgb_holdout_mae), `vs ${eur(K.raw_xgb_holdout_mae)} raw holdout`],
+  ["amber", "Raw vs Controlled Gap", signEur(K.transit_premium_eur), `FE 2.5km: ${signEur(K.fe_controlled_2_5km_eur)}`],
+  ["violet", "Transit Stops Joined", `${K.luas_stops} Luas / ${K.rail_stops} Rail`, `2025 rent: ${eur(K.dublin_rent_2025_eur)}/mo`],
+].map(([c, l, v, h]) =>
+  `<div class="kpi ${c}"><div class="lbl">${l}</div><div class="val">${v}</div><div class="hint">${h}</div></div>`
 ).join("");
 
-document.getElementById("diagSubtitle").textContent =
-  `Detrended XGBoost on ${RD.n_holdout_sales.toLocaleString()} out-of-time 2025–2026 sales: median bias improved from ${signEur(RD.raw_xgb_median_bias_eur)} (raw) to ${signEur(RD.detrended_xgb_median_bias_eur)} (detrended); P50 abs error ${eur(RD.p50_abs_err_eur)}, P90 ${eur(RD.p90_abs_err_eur)}. Remaining ~${RD.unexplained_log_variance_pct}% log-variance reflects omitted PPR physical attributes.`;
+// FE Box
+document.getElementById("feBox").innerHTML =
+  `<strong>Within-Postcode Fixed-Effects Hedonic Check (2024+, n=${FE.recent_2024_plus.log_model.n_obs.toLocaleString()}):</strong> ` +
+  `Raw uncontrolled gap (&lt;1.5km vs &gt;4km): <strong>${signEur(FE.raw_uncontrolled_gap_eur)}</strong> &rarr; ` +
+  `Controlling for postcode &amp; year FE across ${FE.recent_2024_plus.log_model.n_localities} Dublin suburbs: ` +
+  `<strong>${FE.recent_2024_plus.pct_per_km.toFixed(2)}%/km</strong> (${signEur(FE.recent_2024_plus.implied_2_5km_closer_eur)} per 2.5km closer, <span class="mono">t=${FE.recent_2024_plus.log_model.dist_t}</span>).`;
 
-// Render Predicted vs Actual SVG Scatter
-(function renderScatter() {
-  const svg = document.getElementById("scatterSvg");
-  const W = 560, H = 320, padL = 58, padR = 18, padT = 18, padB = 40;
-  const maxV = 1500000;
-  const sx = v => padL + (Math.min(v, maxV) / maxV) * (W - padL - padR);
-  const sy = v => (H - padB) - (Math.min(v, maxV) / maxV) * (H - padT - padB);
+// Chart 1: Model Comparison Bullet / Range Chart
+(function renderModelChart() {
+  const svg = document.getElementById("modelSvg");
+  const W = 580, H = 285;
   let out = "";
-  [0, 500000, 1000000, 1500000].forEach(t => {
-    const x = sx(t), y = sy(t);
-    out += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
-    out += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">€${t/1000}k</text>`;
-    out += `<text x="${x}" y="${H-padB+16}" text-anchor="middle" font-size="10" fill="#64748b">€${t/1000}k</text>`;
-  });
-  out += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(maxV)}" y2="${sy(maxV)}" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4"/>`;
-  RD.scatter_sample.forEach(p => {
-    if (p.actual <= maxV && p.predicted <= maxV) {
-      const col = Math.abs(p.residual) > 250000 ? "#d93025" : "#1d3557";
-      out += `<circle cx="${sx(p.predicted).toFixed(1)}" cy="${sy(p.actual).toFixed(1)}" r="2.7" fill="${col}" fill-opacity="0.52"><title>${p.area} (${p.year}): Pred ${eur(p.predicted)} vs Actual ${eur(p.actual)}</title></circle>`;
+
+  // Two mini panels stacked: MAE (€) and R² (log)
+  const panels = [
+    {
+      title: "HOLDOUT MAE (€) — LOWER IS BETTER",
+      yTop: 18, rowH: 34, minV: 185000, maxV: 192000,
+      fmt: v => `€${(v/1000).toFixed(1)}k`,
+      getRaw: m => m.raw_mae, getDet: m => m.det_mae,
+      betterIsLower: true
+    },
+    {
+      title: "HOLDOUT R² (LOG SCALE) — HIGHER IS BETTER",
+      yTop: 158, rowH: 34, minV: 0.21, maxV: 0.27,
+      fmt: v => v.toFixed(3),
+      getRaw: m => m.raw_r2, getDet: m => m.det_r2,
+      betterIsLower: false
     }
+  ];
+
+  const padL = 132, padR = 64;
+  panels.forEach(p => {
+    const sx = v => padL + ((v - p.minV) / (p.maxV - p.minV)) * (W - padL - padR);
+    out += `<text x="14" y="${p.yTop}" font-family="ui-monospace,monospace" font-size="10" font-weight="600" fill="#94a3b8" letter-spacing="0.06em">${p.title}</text>`;
+    // gridlines
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const tv = p.minV + (i / ticks) * (p.maxV - p.minV);
+      const tx = sx(tv);
+      out += `<line x1="${tx.toFixed(1)}" y1="${p.yTop + 8}" x2="${tx.toFixed(1)}" y2="${p.yTop + 112}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,3"/>`;
+      out += `<text x="${tx.toFixed(1)}" y="${p.yTop + 123}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9" fill="#64748b">${p.fmt(tv)}</text>`;
+    }
+    D.models.forEach((m, idx) => {
+      const cy = p.yTop + 26 + idx * p.rowH;
+      const rV = p.getRaw(m), dV = p.getDet(m);
+      const x1 = sx(rV), x2 = sx(dV);
+      const improved = p.betterIsLower ? dV < rV : dV > rV;
+      out += `<text x="${padL - 10}" y="${cy + 4}" text-anchor="end" font-size="11.5" font-weight="500" fill="#e2e8f0">${m.name}</text>`;
+      out += `<line x1="${padL}" y1="${cy}" x2="${W - padR}" y2="${cy}" stroke="rgba(148,163,184,0.08)" stroke-width="6" stroke-linecap="round"/>`;
+      out += `<line x1="${x1.toFixed(1)}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${cy}" stroke="${improved ? '#34d399' : '#fbbf24'}" stroke-width="3.5" stroke-linecap="round"/>`;
+      out += `<circle cx="${x1.toFixed(1)}" cy="${cy}" r="5" fill="#a78bfa" stroke="#0f172a" stroke-width="1.5"><title>${m.name} Raw: ${p.fmt(rV)}</title></circle>`;
+      out += `<circle cx="${x2.toFixed(1)}" cy="${cy}" r="5.5" fill="#22d3ee" stroke="#0f172a" stroke-width="1.5"><title>${m.name} Detrended: ${p.fmt(dV)}</title></circle>`;
+      const delta = p.betterIsLower ? (dV - rV) : (dV - rV);
+      const dLabel = p.betterIsLower ? `${delta > 0 ? '+' : ''}${(delta/1000).toFixed(1)}k` : `${delta >= 0 ? '+' : ''}${delta.toFixed(3)}`;
+      out += `<text x="${W - padR + 8}" y="${cy + 4}" font-family="ui-monospace,monospace" font-size="9.5" fill="${improved ? '#34d399' : '#fbbf24'}">${dLabel}</text>`;
+    });
   });
-  out += `<text x="${(W+padL-padR)/2}" y="${H-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#1d3557">Predicted Sale Price (HPM09-Detrended XGBoost)</text>`;
-  out += `<text x="14" y="${(H-padB+padT)/2}" text-anchor="middle" font-size="11" font-weight="600" fill="#1d3557" transform="rotate(-90 14 ${(H-padB+padT)/2})">Actual Sale Price (€)</text>`;
   svg.innerHTML = out;
 })();
+
+// Chart 2 (displayed as right card): SHAP Feature Importance Horizontal Bar Chart
+(function renderShapChart() {
+  const svg = document.getElementById("shapSvg");
+  const W = 580, H = 325, padL = 152, padR = 54, padT = 16, padB = 26;
+  const rows = D.shap_top;
+  const maxS = Math.max(...rows.map(s => s.mean_abs_shap));
+  const rowH = (H - padT - padB) / rows.length;
+
+  const getColor = feat => {
+    if (feat.includes("luas") || feat.includes("rail") || feat.includes("transit")) return "#22d3ee";
+    if (feat === "lat" || feat === "lon" || feat.includes("city_centre") || feat.includes("area_code")) return "#a78bfa";
+    return "#34d399";
+  };
+
+  let out = "";
+  [0, 0.04, 0.08, 0.12].forEach(t => {
+    const x = padL + (t / (maxS * 1.08)) * (W - padL - padR);
+    out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="2,3"/>`;
+    out += `<text x="${x.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748b">${t.toFixed(2)}</text>`;
+  });
+
+  rows.forEach((s, i) => {
+    const y = padT + i * rowH + 3;
+    const bh = Math.max(12, rowH - 7);
+    const bw = (s.mean_abs_shap / (maxS * 1.08)) * (W - padL - padR);
+    const col = getColor(s.feature);
+    out += `<text x="${padL - 8}" y="${(y + bh / 2 + 3.5).toFixed(1)}" text-anchor="end" font-family="ui-monospace,monospace" font-size="10.5" fill="#e2e8f0">${s.feature}</text>`;
+    out += `<rect x="${padL}" y="${y.toFixed(1)}" width="${(W - padL - padR).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="rgba(148,163,184,0.06)"/>`;
+    out += `<rect x="${padL}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" fill-opacity="0.88"><title>${s.feature}: ${s.mean_abs_shap.toFixed(4)} mean |SHAP|</title></rect>`;
+    out += `<text x="${(padL + bw + 6).toFixed(1)}" y="${(y + bh / 2 + 3.5).toFixed(1)}" font-family="ui-monospace,monospace" font-size="10" fill="${col}">${s.mean_abs_shap.toFixed(3)}</text>`;
+  });
+  svg.innerHTML = out;
+})();
+
+// Residual Diagnosis Subtitle + Omitted Attributes + Dispersion Table
+document.getElementById("diagSubtitle").textContent =
+  `Detrended XGBoost on ${RD.n_holdout_sales.toLocaleString()} out-of-time sales: median bias ${signEur(RD.raw_xgb_median_bias_eur)} (raw) → ${signEur(RD.detrended_xgb_median_bias_eur)} (detrended); P50 error ${eur(RD.p50_abs_err_eur)}, P90 ${eur(RD.p90_abs_err_eur)}. ~${RD.unexplained_log_variance_pct}% unexplained log-variance reflects omitted PPR physical attributes.`;
 
 document.getElementById("omitList").innerHTML = RD.omitted_ppr_attributes.map(o =>
   `<div class="omit-item"><strong>${o.attribute}</strong><span>${o.impact}</span></div>`
 ).join("");
 
-function renderAreas(q=""){
+document.getElementById("dispTbl").innerHTML =
+  `<tr><th>Code</th><th class="num">Sales</th><th class="num">Median Act.</th><th class="num">MAE</th></tr>` +
+  RD.highest_dispersion_areas.slice(0, 6).map(a =>
+    `<tr><td class="mono"><strong>${a.area_code}</strong></td><td class="num">${a.sales}</td><td class="num">${eur(a.median_actual)}</td><td class="num" style="color:var(--rose)">${eur(a.mae)}</td></tr>`
+  ).join("");
+
+// Chart 3: Predicted vs Actual Residual Scatter Plot with 45° diagonal & ±€200k band
+function renderScatter(mode = "all") {
+  const svg = document.getElementById("scatterSvg");
+  const W = 640, H = 365, padL = 62, padR = 20, padT = 18, padB = 42;
+  const maxV = 1500000, band = 200000;
+  const sx = v => padL + (Math.max(0, Math.min(v, maxV)) / maxV) * (W - padL - padR);
+  const sy = v => (H - padB) - (Math.max(0, Math.min(v, maxV)) / maxV) * (H - padT - padB);
+
+  let out = "";
+  // Shaded ±€200k error band polygon
+  const bandPts = [
+    [0, band], [maxV - band, maxV], [maxV, maxV],
+    [maxV, maxV - band], [band, 0], [0, 0]
+  ].map(([x, y]) => `${sx(x).toFixed(1)},${sy(y).toFixed(1)}`).join(" ");
+  out += `<polygon points="${bandPts}" fill="rgba(34,211,238,0.10)"/>`;
+
+  // Gridlines
+  [0, 300000, 600000, 900000, 1200000, 1500000].forEach(t => {
+    const x = sx(t), y = sy(t);
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3,3"/>`;
+    out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(148,163,184,0.08)" stroke-dasharray="3,3"/>`;
+    out += `<text x="${padL - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748b">€${t/1000}k</text>`;
+    out += `<text x="${x.toFixed(1)}" y="${H - padB + 16}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="9.5" fill="#64748b">€${t/1000}k</text>`;
+  });
+
+  // Ideal 45° diagonal
+  out += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(maxV)}" y2="${sy(maxV)}" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="6,4"/>`;
+
+  // Points
+  RD.scatter_sample.forEach(p => {
+    if (mode !== "all" && String(p.is_new) !== mode) return;
+    if (p.actual <= maxV && p.predicted <= maxV) {
+      const outlier = Math.abs(p.residual) > 250000;
+      const col = outlier ? "#fb7185" : "#34d399";
+      out += `<circle cx="${sx(p.predicted).toFixed(1)}" cy="${sy(p.actual).toFixed(1)}" r="${outlier ? 3.1 : 2.8}" fill="${col}" fill-opacity="${outlier ? 0.65 : 0.58}"><title>${p.area} (${p.year}, ${p.is_new ? 'New' : '2nd-Hand'}): Pred ${eur(p.predicted)} | Actual ${eur(p.actual)} | Resid ${signEur(p.residual)}</title></circle>`;
+    }
+  });
+
+  out += `<text x="${(W + padL - padR) / 2}" y="${H - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="#cbd5e1">Predicted Sale Price (HPM09-Detrended XGBoost)</text>`;
+  out += `<text x="16" y="${(H - padB + padT) / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="#cbd5e1" transform="rotate(-90 16 ${(H - padB + padT) / 2})">Actual Sale Price (€)</text>`;
+  svg.innerHTML = out;
+}
+renderScatter("all");
+document.querySelectorAll("#scatterChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#scatterChips .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderScatter(btn.dataset.mode);
+  });
+});
+
+// Chart 4: Transit-Distance Price Decay Curve with Interactive Postcode Filter Chips
+const groups = [
+  { id: "all", label: "All Areas (31)", fn: () => true },
+  { id: "south", label: "Southside (D04/D06/D14/D16/D18/D6W)", fn: a => ["D04","D06","D14","D16","D18","D6W"].includes(a.area_code) },
+  { id: "north", label: "Northside (D03/D05/D09/D11/D13/D17)", fn: a => ["D03","D05","D09","D11","D13","D17"].includes(a.area_code) },
+  { id: "city", label: "City Centre (D01/D02/D07/D08)", fn: a => ["D01","D02","D07","D08"].includes(a.area_code) },
+  { id: "west", label: "West (D10/D12/D15/D20/D22/D24)", fn: a => ["D10","D12","D15","D20","D22","D24"].includes(a.area_code) },
+  { id: "county", label: "County / Rail (A94/A96/K*)", fn: a => a.area_code.startsWith("A") || a.area_code.startsWith("K") },
+];
+
+document.getElementById("postcodeChips").innerHTML = groups.map((g, i) =>
+  `<button class="chip ${i === 0 ? 'active' : ''}" data-group="${g.id}">${g.label}</button>`
+).join("");
+
+function renderDecay(groupId = "all") {
+  const grp = groups.find(g => g.id === groupId) || groups[0];
+  const svg = document.getElementById("decaySvg");
+  const W = 1120, H = 330, padL = 70, padR = 28, padT = 22, padB = 46;
+  const maxD = 4.5, minP = 300000, maxP = 860000;
+  const sx = d => padL + (Math.min(d, maxD) / maxD) * (W - padL - padR);
+  const sy = p => (H - padB) - ((Math.max(minP, Math.min(p, maxP)) - minP) / (maxP - minP)) * (H - padT - padB);
+
+  let out = "";
+  // Gridlines Y
+  [300000, 400000, 500000, 600000, 700000, 800000].forEach(p => {
+    const y = sy(p);
+    out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3,3"/>`;
+    out += `<text x="${padL - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">€${p/1000}k</text>`;
+  });
+  // Gridlines X
+  [0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5].forEach(d => {
+    const x = sx(d);
+    out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="rgba(148,163,184,0.08)" stroke-dasharray="3,3"/>`;
+    out += `<text x="${x.toFixed(1)}" y="${H - padB + 16}" text-anchor="middle" font-family="ui-monospace,monospace" font-size="10" fill="#64748b">${d.toFixed(1)} km</text>`;
+  });
+
+  // FE-controlled decay curve: anchored at 2024+ median ~€505k * exp(-0.0129 * d)
+  const curvePts = [];
+  for (let d = 0; d <= maxD; d += 0.15) {
+    const p = 535000 * Math.exp(FE.recent_2024_plus.log_model.dist_coef * d);
+    curvePts.push(`${sx(d).toFixed(1)},${sy(p).toFixed(1)}`);
+  }
+  out += `<polyline points="${curvePts.join(' ')}" fill="none" stroke="#22d3ee" stroke-width="2.2" stroke-dasharray="6,4" opacity="0.9"/>`;
+  out += `<text x="${sx(3.15).toFixed(1)}" y="${sy(535000 * Math.exp(FE.recent_2024_plus.log_model.dist_coef * 3.15) + 18).toFixed(1)}" font-family="ui-monospace,monospace" font-size="10" fill="#22d3ee">FE slope: -1.28%/km</text>`;
+
+  // Points
+  const activeAreas = [];
+  D.areas.forEach(a => {
+    const isMatch = grp.fn(a);
+    if (isMatch) activeAreas.push(a);
+    const x = sx(a.nearest_transit_km);
+    const y = sy(a.median_price_eur);
+    const r = isMatch ? Math.max(5.5, Math.min(11, Math.sqrt(a.sales_2025_plus) * 0.22)) : 4;
+    const col = a.nearest_transit_km <= 1.0 ? "#34d399" : (a.nearest_transit_km <= 2.2 ? "#22d3ee" : "#a78bfa");
+    out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${isMatch ? col : '#475569'}" fill-opacity="${isMatch ? 0.85 : 0.22}" stroke="${isMatch ? '#0b0f19' : 'none'}" stroke-width="1.2"><title>${a.area_code} — ${a.area_name} | Median: ${eur(a.median_price_eur)} | Nearest Transit: ${a.nearest_transit_km.toFixed(2)}km | Yield: ${a.est_gross_yield_pct.toFixed(2)}%</title></circle>`;
+    if (isMatch && (groupId !== "all" || a.median_price_eur > 640000 || a.nearest_transit_km > 2.8 || ["D01","D02","D04","D10","D15"].includes(a.area_code))) {
+      out += `<text x="${(x + r + 4).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-family="ui-monospace,monospace" font-size="9.5" fill="#e2e8f0">${a.area_code}</text>`;
+    }
+  });
+
+  out += `<text x="${(W + padL - padR) / 2}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#cbd5e1">Nearest Heavy Rail / LUAS Stop Distance (km)</text>`;
+  out += `<text x="18" y="${(H - padB + padT) / 2}" text-anchor="middle" font-size="11" font-weight="600" fill="#cbd5e1" transform="rotate(-90 18 ${(H - padB + padT) / 2})">2025+ Median Price (€)</text>`;
+  svg.innerHTML = out;
+
+  const avgP = activeAreas.reduce((s, a) => s + a.median_price_eur, 0) / activeAreas.length;
+  const avgD = activeAreas.reduce((s, a) => s + a.nearest_transit_km, 0) / activeAreas.length;
+  const avgY = activeAreas.reduce((s, a) => s + a.est_gross_yield_pct, 0) / activeAreas.length;
+  document.getElementById("decayStats").innerHTML =
+    `Showing <strong>${activeAreas.length}</strong> areas &middot; Avg Median Price: <strong>${eur(avgP)}</strong> &middot; Avg Nearest Transit: <strong>${avgD.toFixed(2)} km</strong> &middot; Avg Gross Yield: <strong>${avgY.toFixed(2)}%</strong>`;
+}
+renderDecay("all");
+document.querySelectorAll("#postcodeChips .chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#postcodeChips .chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderDecay(btn.dataset.group);
+  });
+});
+
+// Dublin Area Explorer Table
+function renderAreas(q = "") {
   const ql = q.toLowerCase();
   const rows = D.areas.filter(a => a.area_code.toLowerCase().includes(ql) || a.area_name.toLowerCase().includes(ql));
-  document.getElementById("aTbl").innerHTML = `<tr><th>Code</th><th>Area</th><th class="num">Sales 25+</th><th class="num">Median Price</th><th class="num">Luas (km)</th><th class="num">Rail (km)</th><th class="num">Trips/day (2.5km)</th><th class="num">Est. Gross Yield</th></tr>` +
-    rows.map(a=>`<tr><td><strong>${a.area_code}</strong></td><td>${a.area_name}</td><td class="num">${a.sales_2025_plus}</td><td class="num"><strong>${eur(a.median_price_eur)}</strong></td><td class="num">${a.nearest_luas_km.toFixed(1)}</td><td class="num">${a.nearest_rail_km.toFixed(1)}</td><td class="num">${a.daily_transit_trips_2_5km.toLocaleString()}</td><td class="num">${a.est_gross_yield_pct.toFixed(2)}%</td></tr>`).join("");
+  document.getElementById("aTbl").innerHTML =
+    `<tr><th>Code</th><th>Area</th><th class="num">Sales 25+</th><th class="num">Median Price</th><th class="num">Luas (km)</th><th class="num">Rail (km)</th><th class="num">Trips/day (2.5km)</th><th class="num">Est. Gross Yield</th></tr>` +
+    rows.map(a =>
+      `<tr><td class="mono"><strong>${a.area_code}</strong></td><td>${a.area_name}</td><td class="num">${a.sales_2025_plus.toLocaleString()}</td><td class="num"><strong>${eur(a.median_price_eur)}</strong></td><td class="num">${a.nearest_luas_km.toFixed(1)}</td><td class="num">${a.nearest_rail_km.toFixed(1)}</td><td class="num">${a.daily_transit_trips_2_5km.toLocaleString()}</td><td class="num"><span class="badge-yield">${a.est_gross_yield_pct.toFixed(2)}%</span></td></tr>`
+    ).join("");
 }
 renderAreas();
 document.getElementById("filterBox").addEventListener("input", e => renderAreas(e.target.value));
-</script></body></html>
+</script>
+</body>
+</html>
